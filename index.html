@@ -1,202 +1,517 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Anthropometric — clothing that holds your posture</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthropometric — Ergonomic Posture Apparel</title>
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F3;--panel:#FFFFFF;--ink:#14202B;--mute:#5B6B78;--line:#C9D2D9;--blue:#1F6A8C;--tape:#E8C547;--bad:#B5472F;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A22;--panel:#18252F;--ink:#E8EEF2;--mute:#9DAEBB;--line:#2B3C48;--blue:#5FB3D6;--bad:#E58A72}}
-:root[data-theme="dark"]{--bg:#101A22;--panel:#18252F;--ink:#E8EEF2;--mute:#9DAEBB;--line:#2B3C48;--blue:#5FB3D6;--bad:#E58A72}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{display:inline-block;width:34px;height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px 6px),var(--tape);border-radius:2px}
-nav{display:flex;gap:22px;align-items:center}
-nav a{text-decoration:none;color:var(--mute);font-weight:500}
-.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 16px;font-weight:600}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 64px}
-.hero h1{font-size:clamp(40px,6vw,76px);font-weight:800}
-.hero p{max-width:46ch;color:var(--mute);font-size:19px;margin:22px 0 28px}
-.btn{display:inline-block;background:var(--tape);color:#14202B;border:0;border-radius:6px;padding:13px 22px;font-weight:600;text-decoration:none}
-.fig{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.fig svg{display:block;width:100%;height:auto;max-height:520px}
-.tog{display:flex;gap:8px;margin-top:12px}
-.tog button{flex:1;padding:10px;border:1px solid var(--line);background:transparent;border-radius:6px;font-weight:600}
-.tog button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-section{padding:56px 0}
-h2{font-size:clamp(30px,4vw,44px);font-weight:700}
-.sub{color:var(--mute);max-width:56ch;margin:12px 0 28px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.filters button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 16px;font-weight:500}
-.filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{height:180px;position:relative;border-bottom:1px solid var(--line);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 20px}
-.thumb svg{position:absolute;inset:0;margin:auto;height:150px;width:auto;top:15px}
-.body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.zone{color:var(--blue);font-weight:600;font-size:14px}
-.card h3{font-size:22px}
-.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.price{font:700 20px "Bricolage Grotesque",sans-serif}
-.add{border:1px solid var(--ink);background:transparent;border-radius:6px;padding:8px 14px;font-weight:600}
-.add:hover{background:var(--ink);color:var(--bg)}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.how div{border-top:3px solid var(--ink);padding-top:14px}
-.how h3{font-size:22px;margin-bottom:8px}
-.how p{margin:0;color:var(--mute)}
-.fit{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.fit form{display:flex;gap:12px;flex-wrap:wrap}
-label{display:flex;flex-direction:column;font-weight:500;font-size:14px;gap:4px;flex:1;min-width:120px}
-input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-#fitout{font:700 26px "Bricolage Grotesque",sans-serif;min-height:40px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--panel);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;z-index:10}
-#drawer.open{transform:none}
-#lines{flex:1;overflow:auto;margin:16px 0}
-.line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.line button{border:1px solid var(--line);background:transparent;border-radius:4px;width:26px;height:26px;line-height:1}
-.empty{color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%}
-#toast.on{opacity:1}
-@media(max-width:800px){.hero,.fit{grid-template-columns:1fr}.how{grid-template-columns:1fr}nav a{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  :root{
+    --brand:#1800AD;
+    --brand-dark:#0E0070;
+    --brand-light:#EFEDFF;
+    --ink:#14141F;
+    --muted:#5B5B6E;
+    --bg:#FFFFFF;
+    --bg-soft:#F7F6FD;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.12}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  .container{width:min(1180px,92%);margin:0 auto}
+
+  /* ---------- Top bar ---------- */
+  .announce{background:var(--brand);color:#fff;text-align:center;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1rem;font-weight:500}
+  .announce span{opacity:.85}
+
+  /* ---------- Nav ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #ECEAF6}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .nav .logo img{height:26px;width:auto}
+  .nav-links{display:flex;gap:2.2rem;font-size:.92rem;font-weight:500}
+  .nav-links a{position:relative;padding:4px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--brand);transition:width .25s}
+  .nav-links a:hover::after{width:100%}
+  .nav-actions{display:flex;align-items:center;gap:1.1rem}
+  .cart-btn{position:relative;border:1.5px solid var(--brand);background:var(--brand);color:#fff;border-radius:999px;padding:.5rem 1.2rem;font-weight:600;font-size:.85rem;cursor:pointer;transition:.25s;font-family:inherit}
+  .cart-btn:hover{background:var(--brand-dark)}
+  .cart-count{position:absolute;top:-7px;right:-7px;background:var(--ink);color:#fff;font-size:.68rem;min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 5px}
+  @media(max-width:840px){.nav-links{display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFFFFF 0%,var(--brand-light) 55%,#DCD8FF 100%)}
+  .hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;padding:5.5rem 0 6rem}
+  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;background:#fff;border:1px solid #E0DCFF;color:var(--brand);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.45rem 1rem;border-radius:999px;margin-bottom:1.4rem}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand)}
+  .hero h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:700;letter-spacing:-.02em}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p.lead{margin:1.3rem 0 2rem;color:var(--muted);font-size:1.08rem;max-width:32rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.85rem 1.9rem;font-weight:600;font-size:.95rem;cursor:pointer;border:1.5px solid var(--brand);font-family:inherit;transition:.25s}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,0,173,.28)}
+  .btn-ghost{background:transparent;color:var(--brand)}
+  .btn-ghost:hover{background:var(--brand);color:#fff}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:2.6rem;margin-top:2.8rem}
+  .hero-stats div strong{display:block;font-family:'Space Grotesk';font-size:1.6rem;color:var(--brand)}
+  .hero-stats div span{font-size:.82rem;color:var(--muted)}
+
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  .hero-card{position:relative;background:#fff;border-radius:28px;box-shadow:0 30px 70px rgba(24,0,173,.18);padding:2.4rem 2rem 1.8rem;width:min(360px,100%)}
+  .hero-card .a-mark{width:150px;margin:0 auto 1.4rem}
+  .hero-card h3{text-align:center;font-size:1.25rem;margin-bottom:.35rem}
+  .hero-card p{text-align:center;color:var(--muted);font-size:.86rem;margin-bottom:1.4rem}
+  .spine{display:flex;justify-content:center;gap:6px;align-items:flex-end;height:90px}
+  .spine i{width:14px;border-radius:8px;background:linear-gradient(180deg,var(--brand),#6C5CFF);display:block;animation:wave 2.6s ease-in-out infinite}
+  .spine i:nth-child(1){height:34px;animation-delay:0s}
+  .spine i:nth-child(2){height:52px;animation-delay:.12s}
+  .spine i:nth-child(3){height:70px;animation-delay:.24s}
+  .spine i:nth-child(4){height:86px;animation-delay:.36s}
+  .spine i:nth-child(5){height:70px;animation-delay:.48s}
+  .spine i:nth-child(6){height:52px;animation-delay:.6s}
+  .spine i:nth-child(7){height:34px;animation-delay:.72s}
+  @keyframes wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
+  .float-badge{position:absolute;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(24,0,173,.16);padding:.7rem 1rem;font-size:.8rem;font-weight:600;display:flex;gap:.6rem;align-items:center}
+  .float-badge .dot{width:10px;height:10px;border-radius:50%;background:#1DB954}
+  .fb1{top:8%;left:-4%}
+  .fb2{bottom:10%;right:-6%}
+  @media(max-width:960px){.hero-inner{grid-template-columns:1fr;padding:3.5rem 0}.fb1{left:0}.fb2{right:0}}
+
+  /* ---------- Marquee ---------- */
+  .marquee{background:var(--brand);color:#fff;overflow:hidden;padding:.9rem 0;white-space:nowrap}
+  .marquee-track{display:inline-block;animation:scroll 22s linear infinite;font-family:'Space Grotesk';font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+  .marquee-track span{margin:0 2.4rem;opacity:.9}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{padding:5.5rem 0}
+  .section-head{max-width:640px;margin-bottom:3rem}
+  .section-head .tag{color:var(--brand);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.6rem 0 .8rem;letter-spacing:-.01em}
+  .section-head p{color:var(--muted)}
+
+  /* ---------- Products ---------- */
+  #shop{background:var(--bg)}
+  .filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.4rem}
+  .chip{border:1.5px solid #E0DCFF;background:#fff;color:var(--muted);border-radius:999px;padding:.45rem 1.2rem;font-size:.84rem;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+  .chip.active,.chip:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:1.8rem}
+  .card{background:#fff;border:1px solid #ECEAF6;border-radius:var(--radius);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(24,0,173,.14)}
+  .card-img{position:relative;aspect-ratio:4/4.4;display:flex;align-items:center;justify-content:center;font-size:4.6rem;overflow:hidden}
+  .card-img .glyph{opacity:.92;filter:drop-shadow(0 10px 20px rgba(0,0,0,.12))}
+  .badge{position:absolute;top:14px;left:14px;background:var(--brand);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.32rem .75rem;border-radius:999px}
+  .badge.sale{background:var(--ink)}
+  .card-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+  .card-body .cat{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
+  .card-body h3{font-size:1.05rem}
+  .card-body .desc{font-size:.84rem;color:var(--muted)}
+  .stars{color:#F5A623;font-size:.82rem;letter-spacing:2px}
+  .stars span{color:var(--muted);letter-spacing:0;font-size:.78rem;margin-left:.3rem}
+  .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:.7rem}
+  .price{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem}
+  .price s{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:.4rem}
+  .add-btn{border:none;background:var(--brand-light);color:var(--brand);border-radius:12px;width:42px;height:42px;font-size:1.2rem;cursor:pointer;transition:.2s;font-weight:700}
+  .add-btn:hover{background:var(--brand);color:#fff}
+  .card.hidden{display:none}
+
+  /* ---------- Technology ---------- */
+  #technology{background:var(--bg-soft)}
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+  @media(max-width:900px){.tech-grid{grid-template-columns:1fr}}
+  .tech-card{background:#fff;border-radius:var(--radius);padding:2.2rem 1.9rem;border:1px solid #ECEAF6;transition:.3s}
+  .tech-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(24,0,173,.12)}
+  .tech-icon{width:56px;height:56px;border-radius:16px;background:var(--brand-light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.3rem}
+  .tech-card h3{font-size:1.15rem;margin-bottom:.6rem}
+  .tech-card p{font-size:.9rem;color:var(--muted)}
+  .tech-band{margin-top:3rem;background:var(--brand);border-radius:24px;padding:2.8rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;color:#fff}
+  .tech-band h3{font-size:1.7rem;margin-bottom:.7rem}
+  .tech-band p{opacity:.85;font-size:.95rem}
+  .posture-meter{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:1.6rem}
+  .posture-meter .row{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.5rem;opacity:.9}
+  .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:1.1rem}
+  .bar i{display:block;height:100%;border-radius:99px;background:#fff}
+  @media(max-width:900px){.tech-band{grid-template-columns:1fr;padding:2rem}}
+
+  /* ---------- Reviews ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+  @media(max-width:900px){.reviews{grid-template-columns:1fr}}
+  .review{background:var(--bg-soft);border-radius:var(--radius);padding:2rem 1.8rem}
+  .review p{font-size:.94rem;margin:.9rem 0 1.2rem;color:#33333f}
+  .reviewer{display:flex;align-items:center;gap:.9rem}
+  .avatar{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Grotesk'}
+  .reviewer strong{display:block;font-size:.9rem}
+  .reviewer span{font-size:.78rem;color:var(--muted)}
+
+  /* ---------- Newsletter ---------- */
+  #join{background:var(--brand);color:#fff}
+  .join-inner{max-width:640px;margin:0 auto;text-align:center}
+  .join-inner h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.8rem}
+  .join-inner p{opacity:.85;margin-bottom:2rem}
+  .join-form{display:flex;gap:.7rem;max-width:460px;margin:0 auto}
+  .join-form input{flex:1;border:none;border-radius:999px;padding:.9rem 1.4rem;font-size:.92rem;font-family:inherit;outline:none}
+  .join-form button{border:none;border-radius:999px;padding:.9rem 1.7rem;background:var(--ink);color:#fff;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+  .join-form button:hover{background:#000}
+  @media(max-width:520px){.join-form{flex-direction:column}}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#B9B9C7;padding:4rem 0 2rem;font-size:.88rem}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+  @media(max-width:840px){.foot-grid{grid-template-columns:1fr 1fr}}
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:1.1rem}
+  footer ul{list-style:none;display:grid;gap:.55rem}
+  footer a:hover{color:#fff}
+  .foot-logo{filter:brightness(0) invert(1);height:22px;margin-bottom:1rem}
+  .foot-bottom{border-top:1px solid #2A2A3A;padding-top:1.6rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.78rem;color:#8A8A9A}
+
+  /* ---------- Cart drawer ---------- */
+  .drawer-overlay{position:fixed;inset:0;background:rgba(20,20,31,.45);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+  .drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100vh;background:#fff;z-index:100;transition:right .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.18)}
+  body.cart-open .drawer{right:0}
+  body.cart-open .drawer-overlay{opacity:1;pointer-events:auto}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.6rem;border-bottom:1px solid #ECEAF6}
+  .drawer-head h3{font-size:1.15rem}
+  .close-x{border:none;background:none;font-size:1.5rem;cursor:pointer;color:var(--muted)}
+  .drawer-items{flex:1;overflow-y:auto;padding:1.2rem 1.6rem;display:grid;gap:1rem;align-content:start}
+  .cart-empty{text-align:center;color:var(--muted);padding:3rem 0}
+  .cart-item{display:flex;gap:1rem;align-items:center;border:1px solid #ECEAF6;border-radius:14px;padding:.8rem}
+  .ci-thumb{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+  .ci-info{flex:1}
+  .ci-info strong{font-size:.88rem;display:block}
+  .ci-info span{font-size:.82rem;color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:.5rem;margin-top:.3rem}
+  .qty button{width:22px;height:22px;border:1px solid #DDD9F2;border-radius:6px;background:#fff;cursor:pointer;font-size:.85rem;line-height:1}
+  .ci-remove{border:none;background:none;color:#C0392B;font-size:1.05rem;cursor:pointer}
+  .drawer-foot{padding:1.4rem 1.6rem;border-top:1px solid #ECEAF6}
+  .total-row{display:flex;justify-content:space-between;font-weight:700;font-family:'Space Grotesk';font-size:1.1rem;margin-bottom:1rem}
+  .checkout-btn{width:100%;border:none;border-radius:999px;padding:1rem;background:var(--brand);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit;transition:.2s}
+  .checkout-btn:hover{background:var(--brand-dark)}
+
+  /* ---------- Toast ---------- */
+  .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:.8rem 1.5rem;border-radius:999px;font-size:.85rem;font-weight:600;z-index:200;transition:.35s;opacity:0}
+  .toast.show{transform:translate(-50%,0);opacity:1}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<div class="announce">Free ergonomic fit assessment with every order <span>·</span> 30-day posture guarantee</div>
+
 <header>
-  <a class="logo" href="#top"><i></i>Anthropometric</a>
-  <nav><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#fit">Find your size</a>
-  <button class="cartbtn" id="open">Cart (<span id="count">0</span>)</button></nav>
+  <div class="container nav">
+    <a class="logo" href="#"><img src="assets/logo-wordmark.png" alt="Anthropometric"></a>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#technology">Technology</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#join">Join</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" id="openCart">Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
 </header>
 
-<div class="hero" id="top">
-  <div>
-    <h1>Clothes that hold you in line.</h1>
-    <p>Tops, trousers and socks cut from body measurements. Panels of graded tension sit along the shoulders, spine, hips and ankles and nudge each one back to a plumb line.</p>
-    <a class="btn" href="#shop">Shop the collection</a>
-  </div>
-  <div class="fig">
-    <svg viewBox="0 0 260 520" role="img" aria-label="Side view of a body with ear, shoulder, hip, knee and ankle compared to a vertical plumb line">
-      <line x1="120" y1="8" x2="120" y2="506" stroke="var(--tape)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
-      <circle cx="120" cy="8" r="4" fill="var(--tape)"/>
-      <circle id="head" r="26" fill="none" stroke="var(--ink)" stroke-width="3"/>
-      <path id="axis" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/>
-      <path id="axis2" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="112" y1="506" x2="170" y2="506" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-      <g id="pts"></g>
-    </svg>
-    <div class="tog" role="group" aria-label="Posture">
-      <button id="b1" aria-pressed="true">Slouched</button>
-      <button id="b2" aria-pressed="false">Wearing Anthropometric</button>
-    </div>
-  </div>
-</div>
-</div>
-
-<section id="shop"><div class="wrap">
-  <h2>The collection</h2>
-  <p class="sub">Each piece targets one body zone. Wear them separately or together.</p>
-  <div class="filters" id="filters" role="group" aria-label="Filter by body zone"></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2>How it works</h2>
-  <p class="sub">Posture garments only help if they fit your frame, so we start with measurements.</p>
-  <div class="how">
-    <div><h3>Measure</h3><p>Height, chest, waist and hip give us your frame. Use the size finder below.</p></div>
-    <div><h3>Wear</h3><p>Tension panels sit on the shoulder blades, lower back and pelvis. They cue a neutral position without locking you in.</p></div>
-    <div><h3>Adjust</h3><p>Muscles do the work and the fabric reminds them. Start with a few hours a day.</p></div>
-  </div>
-</div></section>
-
-<section id="fit"><div class="wrap">
-  <div class="fit">
-    <div><h2>Find your size</h2><p class="sub" style="margin-bottom:0">Enter two measurements for a starting size.</p></div>
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
     <div>
-      <form id="fitform">
-        <label>Height (cm)<input id="h" type="number" min="140" max="210" value="172"></label>
-        <label>Chest (cm)<input id="c" type="number" min="70" max="140" value="98"></label>
-      </form>
-      <div id="fitout" aria-live="polite"></div>
+      <span class="eyebrow">Posture-First Apparel</span>
+      <h1>Clothing engineered for the <em>human form</em>.</h1>
+      <p class="lead">Anthropometric garments use anatomical mapping and adaptive tension panels to guide your body into its correct ergonomic alignment — comfortably, all day long.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#shop">Shop the Collection →</a>
+        <a class="btn btn-ghost" href="#technology">How it works</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>12k+</strong><span>Aligned customers</span></div>
+        <div><strong>94%</strong><span>Report less back strain</span></div>
+        <div><strong>4.9★</strong><span>Average rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <img class="a-mark" src="assets/logo-icon.png" alt="Anthropometric A mark">
+        <h3>Alignment Sensor Tee</h3>
+        <p>Live posture feedback, woven into the fabric.</p>
+        <div class="spine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="float-badge fb1"><span class="dot"></span> Spine: Optimal</div>
+      <div class="float-badge fb2">⬆ Shoulders lifted 3°</div>
     </div>
   </div>
-</div></section>
+</section>
 
-<div class="wrap"><footer>© 2026 Anthropometric. Our garments support posture and are not medical devices. If you have back or neck pain, see a clinician.</footer></div>
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Engineered fit</span><span>Anatomical mapping</span><span>Adaptive support</span><span>All-day comfort</span><span>Clinically informed</span><span>Sustainable fabrics</span>
+    <span>Engineered fit</span><span>Anatomical mapping</span><span>Adaptive support</span><span>All-day comfort</span><span>Clinically informed</span><span>Sustainable fabrics</span>
+  </div>
+</div>
 
-<aside id="drawer" aria-label="Cart">
-  <div class="row" style="margin:0"><h3>Your cart</h3><button class="add" id="close">Close</button></div>
-  <div id="lines"></div>
-  <div class="row"><strong>Total</strong><span class="price" id="total">$0</span></div>
-  <button class="btn" style="margin-top:14px;width:100%" id="checkout">Check out</button>
+<!-- SHOP -->
+<section id="shop">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">The Collection</span>
+      <h2>Built around your skeleton, not a size chart.</h2>
+      <p>Every piece is graded against 42 body landmarks to support natural curvature and joint neutrality.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="tops">Tops</button>
+      <button class="chip" data-filter="bottoms">Bottoms</button>
+      <button class="chip" data-filter="layers">Layers</button>
+      <button class="chip" data-filter="accessories">Accessories</button>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section id="technology">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Our Technology</span>
+      <h2>Anthropometrics, applied to thread.</h2>
+      <p>We measure real bodies — thousands of them — to design garments that hold you in your strongest shape.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">📐</div>
+        <h3>42-Point Body Mapping</h3>
+        <p>Our fit engine scans 42 skeletal landmarks to grade each size, so seams sit exactly where your body needs support.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🧵</div>
+        <h3>Adaptive Tension Panels</h3>
+        <p>Directional knit zones apply gentle, graduated pressure that cues shoulders back and hips into neutral — without restriction.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">📶</div>
+        <h3>Posture Feedback Thread</h3>
+        <p>Conductive fibres in select pieces pair with the app to nudge you when you slouch, and celebrate when you don't.</p>
+      </div>
+    </div>
+    <div class="tech-band">
+      <div>
+        <h3>Measured improvement, week over week.</h3>
+        <p>Wearers of the Align System average a measurable reduction in forward-head posture and reported upper-back discomfort within 14 days.</p>
+      </div>
+      <div class="posture-meter">
+        <div class="row"><span>Week 1 — Baseline</span><span>58%</span></div>
+        <div class="bar"><i style="width:58%"></i></div>
+        <div class="row"><span>Week 4 — Aligned</span><span>91%</span></div>
+        <div class="bar"><i style="width:91%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Customer Voices</span>
+      <h2>Bodies that feel the difference.</h2>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"After a decade at a desk, the Align Long Sleeve genuinely retrained my shoulders. I catch myself sitting tall without thinking about it."</p>
+        <div class="reviewer"><div class="avatar">MK</div><div><strong>Marta K.</strong><span>Product Designer, Berlin</span></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"I was skeptical of 'posture clothing' but the fit assessment was surgical. The Lumbar Base Layer is now under everything I wear."</p>
+        <div class="reviewer"><div class="avatar">DO</div><div><strong>David O.</strong><span>Physiotherapy Patient, London</span></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Beautiful, minimal, and it works. The feedback thread buzzes when I hunch over my laptop — my posture score is up 33 points."</p>
+        <div class="reviewer"><div class="avatar">AS</div><div><strong>Aisha S.</strong><span>Software Engineer, Toronto</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="join">
+  <div class="container join-inner">
+    <h2>Get your free posture assessment</h2>
+    <p>Join the list for early access to new drops, fit research, and ergonomic living guides.</p>
+    <form class="join-form" id="newsForm">
+      <input type="email" placeholder="you@example.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="assets/logo-wordmark.png" alt="Anthropometric">
+        <p>Apparel calibrated to human anatomy. Designed in Copenhagen, worn everywhere a spine needs support.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="#shop">Tops</a></li><li><a href="#shop">Bottoms</a></li><li><a href="#shop">Layers</a></li><li><a href="#shop">Accessories</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#technology">Technology</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul><li><a href="#">Size & Fit Guide</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Anthropometric ApS. All rights reserved.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="drawer-overlay" id="overlay"></div>
+<aside class="drawer">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="close-x" id="closeCart">✕</button></div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Checkout →</button>
+  </div>
 </aside>
-<div id="toast" role="status"></div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-const P=[
-{id:1,n:"Scapula Series Tee",z:"Shoulders",p:68,d:"Cross-back tension panel draws the shoulder blades together and down."},
-{id:2,n:"Neutral Spine Top",z:"Spine",p:84,d:"Fitted top with a vertical channel that cues the natural curve of the spine."},
-{id:3,n:"Lumbar Wrap Hoodie",z:"Spine",p:112,d:"Soft hoodie with an inner lower-back band for long hours at a desk."},
-{id:4,n:"Pelvic Level Trousers",z:"Hips",p:96,d:"High, firm waistband holds the pelvis level so the hips stack under the ribs."},
-{id:5,n:"Tibial Line Socks",z:"Feet",p:24,d:"Arch bands and an ankle cuff encourage an even weight on both feet."},
-{id:6,n:"Cervical Rest Crew",z:"Shoulders",p:78,d:"Raised collar band and shoulder yoke keep the head over the shoulders."}];
-const zones=["All","Shoulders","Spine","Hips","Feet"];let zone="All",cart={};
-const $=s=>document.querySelector(s);
-function icon(z){const m={Shoulders:'<path d="M10 30 L30 18 Q50 26 70 18 L90 30 L84 50 L72 44 L72 94 L28 94 L28 44 L16 50Z"/>',Spine:'<path d="M28 22 L72 22 L72 96 L28 96Z M50 22 V96"/>',Hips:'<path d="M26 20 H74 L78 50 L64 100 H52 L50 60 L48 100 H36 L22 50Z"/>',Feet:'<path d="M36 20 V70 Q36 84 22 90 V98 H70 V84 Q54 80 54 66 V20Z"/>'};
-return `<svg viewBox="0 0 100 110" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">${m[z]}<line x1="2" y1="${z=="Feet"?66:50}" x2="98" y2="${z=="Feet"?66:50}" stroke="var(--tape)" stroke-width="3" stroke-dasharray="3 5"/></svg>`}
-function render(){
- $("#filters").innerHTML=zones.map(z=>`<button aria-pressed="${z==zone}" data-z="${z}">${z}</button>`).join("");
- $("#grid").innerHTML=P.filter(x=>zone=="All"||x.z==zone).map(x=>`<article class="card"><div class="thumb">${icon(x.z)}</div><div class="body"><span class="zone">${x.z}</span><h3>${x.n}</h3><p>${x.d}</p><div class="row"><span class="price">$${x.p}</span><button class="add" data-id="${x.id}">Add to cart</button></div></div></article>`).join("");
-}
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2200)}
-function drawCart(){
- const ids=Object.keys(cart);let n=0,t=0;
- $("#lines").innerHTML=ids.length?ids.map(i=>{const x=P.find(p=>p.id==i),q=cart[i];n+=q;t+=q*x.p;return `<div class="line"><div><strong>${x.n}</strong><br><span class="empty">$${x.p} each</span></div><div><button data-m="${i}" aria-label="Remove one">−</button> ${q} <button data-a="${i}" aria-label="Add one">+</button></div></div>`}).join(""):'<p class="empty">Your cart is empty. Add a piece from the collection.</p>';
- $("#count").textContent=n;$("#total").textContent="$"+t;
-}
-$("#filters").onclick=e=>{if(e.target.dataset.z){zone=e.target.dataset.z;render()}};
-$("#grid").onclick=e=>{const i=e.target.dataset.id;if(i){cart[i]=(cart[i]||0)+1;drawCart();toast("Added "+P.find(p=>p.id==i).n)}};
-$("#lines").onclick=e=>{const a=e.target.dataset.a,m=e.target.dataset.m;if(a)cart[a]++;if(m&&--cart[m]<=0)delete cart[m];drawCart()};
-$("#open").onclick=()=>$("#drawer").classList.add("open");
-$("#close").onclick=()=>$("#drawer").classList.remove("open");
-$("#checkout").onclick=()=>toast(Object.keys(cart).length?"This is a demo shop, so checkout isn't connected yet.":"Add something to your cart first.");
-function size(){const c=+$("#c").value,h=+$("#h").value;const s=c<90?"S":c<100?"M":c<110?"L":"XL";$("#fitout").textContent=c&&h?`Start with size ${s}${h>188?" Tall":""}`:"Enter both measurements"}
-$("#fitform").oninput=size;$("#fitform").onsubmit=e=>e.preventDefault();size();
+const PRODUCTS = [
+  {id:1, name:"Align Long Sleeve", cat:"tops", catLabel:"Posture Tops", price:89, old:110, emoji:"🧍", bg:"#EFEDFF", badge:"Bestseller", rating:4.9, reviews:1284, desc:"Graduated tension across the scapulae cues shoulders open."},
+  {id:2, name:"Lumbar Base Layer", cat:"tops", catLabel:"Posture Tops", price:74, emoji:"🩱", bg:"#E8F3FF", rating:4.8, reviews:862, desc:"Core-hugging knit supports the natural lordotic curve."},
+  {id:3, name:"Ergo Rib Tee", cat:"tops", catLabel:"Posture Tops", price:52, emoji:"👕", bg:"#F0F9EE", rating:4.7, reviews:540, desc:"Everyday tee with shoulder-lift mapping woven in."},
+  {id:4, name:"Neutral Hip Trouser", cat:"bottoms", catLabel:"Posture Bottoms", price:118, emoji:"👖", bg:"#FFF3E8", badge:"New", rating:4.8, reviews:319, desc:"Waistband geometry keeps the pelvis in neutral alignment."},
+  {id:5, name:"Gait Flex Jogger", cat:"bottoms", catLabel:"Posture Bottoms", price:96, emoji:"🏃", bg:"#FDEEF5", rating:4.6, reviews:411, desc:"Ankle-to-hip stretch mapped to your walking stride."},
+  {id:6, name:"Scapula Support Bra", cat:"bottoms", catLabel:"Support", price:64, old:78, emoji:"🎽", bg:"#F2F0FF", badge:"Sale", rating:4.9, reviews:977, desc:"Lift and settle — engineered for thoracic extension."},
+  {id:7, name:"Alignment Zip Hoodie", cat:"layers", catLabel:"Posture Layers", price:132, emoji:"🧥", bg:"#EAF7F5", badge:"Bestseller", rating:4.8, reviews:723, desc:"Structured shoulders hold frame even when you relax."},
+  {id:8, name:"Cervical Collar Knit", cat:"layers", catLabel:"Posture Layers", price:98, emoji:"🧣", bg:"#F6F1E7", rating:4.5, reviews:208, desc:"Gentle neck-stack warmth for screen-heavy days."},
+  {id:9, name:"Feedback Thread Kit", cat:"accessories", catLabel:"Accessories", price:45, emoji:"🧬", bg:"#EDF1FF", badge:"Tech", rating:4.7, reviews:356, desc:"Clip-in conductive thread pairs with the posture app."},
+  {id:10, name:"Ergonomic Seat Wedge", cat:"accessories", catLabel:"Accessories", price:59, emoji:"🪑", bg:"#F1F7ED", rating:4.6, reviews:289, desc:"Portable pelvis tilt — sit tall on any chair."},
+  {id:11, name:"Wrist Neutral Sleeves", cat:"accessories", catLabel:"Accessories", price:29, emoji:"💪", bg:"#FFF0F0", rating:4.4, reviews:167, desc:"Mild compression keeps typing wrists in line."},
+  {id:12, name:"Align Crew Socks (2-pk)", cat:"accessories", catLabel:"Accessories", price:24, old:32, emoji:"🧦", bg:"#F5F0FA", badge:"Sale", rating:4.8, reviews:1054, desc:"Arch-mapped cushioning for grounded stance."},
+];
 
-// plumb-line figure
-const Y=[62,140,290,390,490],N=["Ear","Shoulder","Hip","Knee","Ankle"];
-const S=[150,138,108,126,116],A=[120,121,120,120,120];
-let cur=S.slice();
-const g=$("#pts");
-g.innerHTML=N.map((n,i)=>`<g><line id="l${i}" y1="${Y[i]}" y2="${Y[i]}" stroke="var(--line)"/><circle id="c${i}" cy="${Y[i]}" r="7" fill="var(--blue)" stroke="var(--panel)" stroke-width="2"/><text id="t${i}" x="185" y="${Y[i]+5}" font-size="14" fill="var(--ink)" font-family="Instrument Sans,sans-serif" font-weight="600"></text></g>`).join("");
-function draw(){
- const d="M"+cur.map((x,i)=>x+" "+Y[i]).join(" L");
- $("#axis").setAttribute("d",d);$("#axis2").setAttribute("d",d);
- $("#head").setAttribute("cx",cur[0]);$("#head").setAttribute("cy",Y[0]-12);
- cur.forEach((x,i)=>{$("#c"+i).setAttribute("cx",x);const l=$("#l"+i);l.setAttribute("x1",Math.min(x,120));l.setAttribute("x2",Math.max(x,120)+0.01);
-  const o=(x-120)*.2;$("#t"+i).textContent=N[i]+" "+(Math.abs(o)<.3?"on line":(o>0?"+":"")+o.toFixed(1)+" cm")});
+const grid = document.getElementById('productGrid');
+const money = n => '$' + n.toFixed(2);
+
+function renderProducts(filter='all'){
+  grid.innerHTML = PRODUCTS
+    .filter(p => filter==='all' || p.cat===filter)
+    .map(p => `
+      <article class="card">
+        <div class="card-img" style="background:${p.bg}">
+          ${p.badge ? `<span class="badge ${p.badge==='Sale'?'sale':''}">${p.badge}</span>` : ''}
+          <span class="glyph">${p.emoji}</span>
+        </div>
+        <div class="card-body">
+          <span class="cat">${p.catLabel}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="stars">★★★★★ <span>${p.rating} (${p.reviews})</span></div>
+          <div class="card-foot">
+            <span class="price">${money(p.price)}${p.old?`<s>${money(p.old)}</s>`:''}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+          </div>
+        </div>
+      </article>`).join('');
 }
-function go(to,btn){
- $("#b1").setAttribute("aria-pressed",btn==1);$("#b2").setAttribute("aria-pressed",btn==2);
- const from=cur.slice(),t0=performance.now(),dur=matchMedia("(prefers-reduced-motion:reduce)").matches?1:700;
- (function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);cur=from.map((v,i)=>v+(to[i]-v)*e);draw();if(k<1)requestAnimationFrame(f)})(t0);
+renderProducts();
+
+document.getElementById('filters').addEventListener('click', e=>{
+  if(!e.target.dataset.filter) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  e.target.classList.add('active');
+  renderProducts(e.target.dataset.filter);
+});
+
+/* ---------- Cart ---------- */
+let cart = {};
+const cartCount = document.getElementById('cartCount');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+const toast = document.getElementById('toast');
+let toastTimer;
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
 }
-$("#b1").onclick=()=>go(S,1);$("#b2").onclick=()=>go(A,2);
-draw();render();drawCart();
+
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  updateCart();
+  showToast('Added to cart ✓');
+  document.body.classList.add('cart-open');
+}
+function changeQty(id, d){
+  cart[id] += d;
+  if(cart[id] <= 0) delete cart[id];
+  updateCart();
+}
+function removeItem(id){ delete cart[id]; updateCart(); }
+
+function updateCart(){
+  const entries = Object.entries(cart);
+  const count = entries.reduce((s,[,q])=>s+q,0);
+  cartCount.textContent = count;
+  if(!entries.length){
+    cartItems.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Your spine is waiting. 🧍</div>';
+    cartTotal.textContent = '$0.00';
+    return;
+  }
+  let total = 0;
+  cartItems.innerHTML = entries.map(([id,q])=>{
+    const p = PRODUCTS.find(x=>x.id==id);
+    total += p.price*q;
+    return `<div class="cart-item">
+      <div class="ci-thumb" style="background:${p.bg}">${p.emoji}</div>
+      <div class="ci-info">
+        <strong>${p.name}</strong><span>${money(p.price)}</span>
+        <div class="qty">
+          <button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" onclick="removeItem(${id})">✕</button>
+    </div>`;
+  }).join('');
+  cartTotal.textContent = money(total);
+}
+updateCart();
+
+document.getElementById('openCart').onclick = ()=>document.body.classList.add('cart-open');
+document.getElementById('closeCart').onclick = ()=>document.body.classList.remove('cart-open');
+document.getElementById('overlay').onclick = ()=>document.body.classList.remove('cart-open');
+document.getElementById('checkoutBtn').onclick = ()=>{
+  if(!Object.keys(cart).length) return showToast('Your cart is empty');
+  showToast('Checkout is a demo — but great posture is real ✓');
+};
+
+document.getElementById('newsForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  showToast('Welcome to the aligned club ✓');
+  e.target.reset();
+});
 </script>
 </body>
 </html>
