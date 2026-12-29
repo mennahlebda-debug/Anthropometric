@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
 <title>Anthropometric — Ergonomic Posture Apparel</title>
 <link rel="icon" type="image/png" href="assets/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Cairo:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --brand:#1800AD;
@@ -54,7 +54,8 @@
   /* ---------- Nav ---------- */
   header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .nav .logo img{height:26px;width:auto}
+  .nav .logo img{height:28px;width:auto}
+  [data-theme="dark"] .nav .logo img{filter:brightness(0) invert(1)}
   .nav-links{display:flex;gap:2.2rem;font-size:.92rem;font-weight:500}
   .nav-links a{position:relative;padding:4px 0}
   .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--brand);transition:width .25s}
@@ -87,7 +88,7 @@
 
   .hero-visual{position:relative;display:flex;justify-content:center}
   .hero-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:28px;box-shadow:0 30px 70px var(--shadow);padding:2.4rem 2rem 1.8rem;width:min(360px,100%)}
-  .hero-card .a-mark{width:150px;margin:0 auto 1.4rem}
+  .hero-card .a-mark{width:240px;max-width:100%;height:120px;object-fit:cover;border-radius:18px;margin:0 auto 1.2rem}
   .hero-card h3{text-align:center;font-size:1.25rem;margin-bottom:.35rem}
   .hero-card p{text-align:center;color:var(--muted);font-size:.86rem;margin-bottom:1.4rem}
   .spine{display:flex;justify-content:center;gap:6px;align-items:flex-end;height:90px}
@@ -102,12 +103,12 @@
   @keyframes wave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
   .float-badge{position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 16px 40px var(--shadow);padding:.7rem 1rem;font-size:.8rem;font-weight:600;display:flex;gap:.6rem;align-items:center;color:var(--ink)}
   .float-badge .dot{width:10px;height:10px;border-radius:50%;background:#1DB954}
-  .fb1{top:8%;left:-4%}
-  .fb2{bottom:10%;right:-6%}
-  @media(max-width:960px){.hero-inner{grid-template-columns:1fr;padding:3.5rem 0}.fb1{left:0}.fb2{right:0}}
+  .fb1{top:8%;inset-inline-start:-4%}
+  .fb2{bottom:10%;inset-inline-end:-6%}
+  @media(max-width:960px){.hero-inner{grid-template-columns:1fr;padding:3.5rem 0}.fb1{inset-inline-start:0}.fb2{inset-inline-end:0}}
 
   /* ---------- Marquee ---------- */
-  .marquee{background:var(--brand);color:#fff;overflow:hidden;padding:.9rem 0;white-space:nowrap}
+  .marquee{background:var(--brand);color:#fff;overflow:hidden;padding:.9rem 0;white-space:nowrap;direction:ltr}
   .marquee-track{display:inline-block;animation:scroll 22s linear infinite;font-family:'Space Grotesk';font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
   .marquee-track span{margin:0 2.4rem;opacity:.9}
   @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -129,17 +130,17 @@
   .card:hover{transform:translateY(-6px);box-shadow:0 22px 50px var(--shadow)}
   .card-img{position:relative;aspect-ratio:4/4.4;display:flex;align-items:center;justify-content:center;font-size:4.6rem;overflow:hidden}
   .card-img .glyph{opacity:.92;filter:drop-shadow(0 10px 20px rgba(0,0,0,.12))}
-  .badge{position:absolute;top:14px;left:14px;background:var(--brand);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.32rem .75rem;border-radius:999px}
+  .badge{position:absolute;top:14px;inset-inline-start:14px;background:var(--brand);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.32rem .75rem;border-radius:999px}
   .badge.sale{background:var(--ink-fixed)}
   .card-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
   .card-body .cat{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);font-weight:700}
   .card-body h3{font-size:1.05rem}
   .card-body .desc{font-size:.84rem;color:var(--muted)}
   .stars{color:#F5A623;font-size:.82rem;letter-spacing:2px}
-  .stars span{color:var(--muted);letter-spacing:0;font-size:.78rem;margin-left:.3rem}
+  .stars span{color:var(--muted);letter-spacing:0;font-size:.78rem;margin-inline-start:.3rem}
   .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:.7rem}
   .price{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem}
-  .price s{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:.4rem}
+  .price s{color:var(--muted);font-weight:400;font-size:.85rem;margin-inline-start:.4rem}
   .add-btn{border:none;background:var(--brand-light);color:var(--brand);border-radius:12px;width:42px;height:42px;font-size:1.2rem;cursor:pointer;transition:.2s;font-weight:700}
   .add-btn:hover{background:var(--brand);color:#fff}
   .card.hidden{display:none}
@@ -195,7 +196,8 @@
 
   /* ---------- Cart drawer ---------- */
   .drawer-overlay{position:fixed;inset:0;background:rgba(10,10,20,.55);opacity:0;pointer-events:none;transition:.3s;z-index:90}
-  .drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100vh;background:var(--surface);color:var(--ink);z-index:100;transition:right .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+  .drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100vh;background:var(--surface);color:var(--ink);z-index:100;transition:right .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:none}
+  body.cart-open .drawer{box-shadow:-20px 0 60px rgba(0,0,0,.25)}
   body.cart-open .drawer{right:0}
   body.cart-open .drawer-overlay{opacity:1;pointer-events:auto}
   .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.6rem;border-bottom:1px solid var(--border)}
@@ -219,24 +221,61 @@
   /* ---------- Toast ---------- */
   .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--ink-fixed);color:#fff;padding:.8rem 1.5rem;border-radius:999px;font-size:.85rem;font-weight:600;z-index:200;transition:.35s;opacity:0}
   .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* ---------- Language switcher ---------- */
+  .lang-select{height:42px;border-radius:999px;border:1.5px solid var(--border-strong);background:var(--surface);color:var(--ink);font:600 .85rem 'Inter',sans-serif;padding:0 .8rem;cursor:pointer;transition:.25s;max-width:130px}
+  .lang-select:hover,.lang-select:focus-visible{border-color:var(--brand);outline:none}
+  @media(max-width:600px){
+    .nav .logo img{height:16px}
+    .nav-actions{gap:.35rem}
+    .nav-actions .icon-btn{width:36px;height:36px}
+    .lang-select,.cart-btn{height:36px}
+    .cart-btn{padding:0 .75rem}
+    .nav .logo img{min-width:90px}
+    .lang-select{max-width:76px;padding:0 .3rem;font-size:.75rem}
+    .cur-select{max-width:58px}
+    .cart-btn{padding:.5rem .9rem}
+  }
+
+  /* ---------- Multilingual & right-to-left ---------- */
+  html[lang^="ar"] *{font-family:'Cairo','Inter',sans-serif!important;letter-spacing:0!important}
+  html[lang="zh"] *{font-family:'Noto Sans SC','Inter',sans-serif!important;letter-spacing:0!important}
+  html[dir="rtl"] .drawer{right:auto;left:-420px;transition:left .35s cubic-bezier(.2,.8,.2,1)}
+  html[dir="rtl"] body.cart-open .drawer{box-shadow:20px 0 60px rgba(0,0,0,.25)}
+  html[dir="rtl"] body.cart-open .drawer{left:0;right:auto}
 </style>
 </head>
 <body>
 
-<div class="announce">Free ergonomic fit assessment with every order <span>·</span> 30-day posture guarantee</div>
+<div class="announce" data-i18n="announce">Free ergonomic fit assessment with every order · 30-day posture guarantee</div>
 
 <header>
   <div class="container nav">
     <a class="logo" href="#"><img src="assets/logo-wordmark.png" alt="Anthropometric"></a>
     <nav class="nav-links">
-      <a href="#shop">Shop</a>
-      <a href="#technology">Technology</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#join">Join</a>
+      <a href="#shop" data-i18n="nav_shop">Shop</a>
+      <a href="#technology" data-i18n="nav_tech">Technology</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+      <a href="#join" data-i18n="nav_join">Join</a>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" id="themeToggle" title="Toggle dark mode">🌙</button>
-      <button class="cart-btn" id="openCart">Cart <span class="cart-count" id="cartCount">0</span></button>
+      <select class="lang-select" id="langSelect" data-i18n-aria="langLabel" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="arz">مصري</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="zh">中文</option>
+      </select>
+      <select class="lang-select cur-select" id="curSelect" data-i18n-aria="curLabel" aria-label="Currency">
+        <option value="USD">USD</option>
+        <option value="EGP">EGP</option>
+        <option value="SAR">SAR</option>
+        <option value="AED">AED</option>
+      </select>
+      <button class="icon-btn" id="themeToggle" data-i18n-title="theme" title="Toggle dark mode">🌙</button>
+      <button class="cart-btn" id="openCart"><span data-i18n="cart">Cart</span> <span class="cart-count" id="cartCount">0</span></button>
     </div>
   </div>
 </header>
@@ -245,54 +284,51 @@
 <section class="hero">
   <div class="container hero-inner">
     <div>
-      <span class="eyebrow">Posture-First Apparel</span>
-      <h1>Clothing engineered for the <em>human form</em>.</h1>
-      <p class="lead">Anthropometric garments use anatomical mapping and adaptive tension panels to guide your body into its correct ergonomic alignment — comfortably, all day long.</p>
+      <span class="eyebrow" data-i18n="eyebrow">Posture-First Apparel</span>
+      <h1 data-i18n-html="h1">Clothing engineered for the <em>human form</em>.</h1>
+      <p class="lead" data-i18n="lead">Anthropometric garments use anatomical mapping and adaptive tension panels to guide your body into its correct ergonomic alignment — comfortably, all day long.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#shop">Shop the Collection →</a>
-        <a class="btn btn-ghost" href="#technology">How it works</a>
+        <a class="btn btn-primary" href="#shop" data-i18n="ctaShop">Shop the Collection →</a>
+        <a class="btn btn-ghost" href="#technology" data-i18n="ctaHow">How it works</a>
       </div>
       <div class="hero-stats">
-        <div><strong>12k+</strong><span>Aligned customers</span></div>
-        <div><strong>94%</strong><span>Report less back strain</span></div>
-        <div><strong>4.9★</strong><span>Average rating</span></div>
+        <div><strong>12k+</strong><span data-i18n="stat1">Aligned customers</span></div>
+        <div><strong>94%</strong><span data-i18n="stat2">Report less back strain</span></div>
+        <div><strong>4.9★</strong><span data-i18n="stat3">Average rating</span></div>
       </div>
     </div>
     <div class="hero-visual">
       <div class="hero-card">
         <img class="a-mark" src="assets/logo-icon.png" alt="Anthropometric A mark">
-        <h3>Alignment Sensor Tee</h3>
-        <p>Live posture feedback, woven into the fabric.</p>
+        <h3 data-i18n="hcTitle">Alignment Sensor Tee</h3>
+        <p data-i18n="hcText">Live posture feedback, woven into the fabric.</p>
         <div class="spine"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="float-badge fb1"><span class="dot"></span> Spine: Optimal</div>
-      <div class="float-badge fb2">⬆ Shoulders lifted 3°</div>
+      <div class="float-badge fb1"><span class="dot"></span><span data-i18n="fb1">Spine: Optimal</span></div>
+      <div class="float-badge fb2" data-i18n="fb2">⬆ Shoulders lifted 3°</div>
     </div>
   </div>
 </section>
 
 <!-- MARQUEE -->
 <div class="marquee">
-  <div class="marquee-track">
-    <span>Engineered fit</span><span>Anatomical mapping</span><span>Adaptive support</span><span>All-day comfort</span><span>Clinically informed</span><span>Sustainable fabrics</span>
-    <span>Engineered fit</span><span>Anatomical mapping</span><span>Adaptive support</span><span>All-day comfort</span><span>Clinically informed</span><span>Sustainable fabrics</span>
-  </div>
+  <div class="marquee-track" id="marqueeTrack"></div>
 </div>
 
 <!-- SHOP -->
 <section id="shop">
   <div class="container">
     <div class="section-head">
-      <span class="tag">The Collection</span>
-      <h2>Built around your skeleton, not a size chart.</h2>
-      <p>Every piece is graded against 42 body landmarks to support natural curvature and joint neutrality.</p>
+      <span class="tag" data-i18n="shopTag">The Collection</span>
+      <h2 data-i18n="shopH2">Built around your skeleton, not a size chart.</h2>
+      <p data-i18n="shopP">Every piece is graded against 42 body landmarks to support natural curvature and joint neutrality.</p>
     </div>
     <div class="filters" id="filters">
-      <button class="chip active" data-filter="all">All</button>
-      <button class="chip" data-filter="tops">Tops</button>
-      <button class="chip" data-filter="bottoms">Bottoms</button>
-      <button class="chip" data-filter="layers">Layers</button>
-      <button class="chip" data-filter="accessories">Accessories</button>
+      <button class="chip active" data-filter="all" data-i18n="f_all">All</button>
+      <button class="chip" data-filter="tops" data-i18n="f_tops">Tops</button>
+      <button class="chip" data-filter="bottoms" data-i18n="f_bottoms">Bottoms</button>
+      <button class="chip" data-filter="layers" data-i18n="f_layers">Layers</button>
+      <button class="chip" data-filter="accessories" data-i18n="f_acc">Accessories</button>
     </div>
     <div class="grid" id="productGrid"></div>
   </div>
@@ -302,36 +338,36 @@
 <section id="technology">
   <div class="container">
     <div class="section-head">
-      <span class="tag">Our Technology</span>
-      <h2>Anthropometrics, applied to thread.</h2>
-      <p>We measure real bodies — thousands of them — to design garments that hold you in their strongest shape.</p>
+      <span class="tag" data-i18n="techTag">Our Technology</span>
+      <h2 data-i18n="techH2">Anthropometrics, applied to thread.</h2>
+      <p data-i18n="techP">We measure real bodies — thousands of them — to design garments that hold you in their strongest shape.</p>
     </div>
     <div class="tech-grid">
       <div class="tech-card">
         <div class="tech-icon">📐</div>
-        <h3>42-Point Body Mapping</h3>
-        <p>Our fit engine scans 42 skeletal landmarks to grade each size, so seams sit exactly where your body needs support.</p>
+        <h3 data-i18n="t1h">42-Point Body Mapping</h3>
+        <p data-i18n="t1p">Our fit engine scans 42 skeletal landmarks to grade each size, so seams sit exactly where your body needs support.</p>
       </div>
       <div class="tech-card">
         <div class="tech-icon">🧵</div>
-        <h3>Adaptive Tension Panels</h3>
-        <p>Directional knit zones apply gentle, graduated pressure that cues shoulders back and hips into neutral — without restriction.</p>
+        <h3 data-i18n="t2h">Adaptive Tension Panels</h3>
+        <p data-i18n="t2p">Directional knit zones apply gentle, graduated pressure that cues shoulders back and hips into neutral — without restriction.</p>
       </div>
       <div class="tech-card">
         <div class="tech-icon">📶</div>
-        <h3>Posture Feedback Thread</h3>
-        <p>Conductive fibres in select pieces pair with the app to nudge you when you slouch, and celebrate when you don't.</p>
+        <h3 data-i18n="t3h">Posture Feedback Thread</h3>
+        <p data-i18n="t3p">Conductive fibres in select pieces pair with the app to nudge you when you slouch, and celebrate when you don't.</p>
       </div>
     </div>
     <div class="tech-band">
       <div>
-        <h3>Measured improvement, week over week.</h3>
-        <p>Wearers of the Align System average a measurable reduction in forward-head posture and reported upper-back discomfort within 14 days.</p>
+        <h3 data-i18n="bandH">Measured improvement, week over week.</h3>
+        <p data-i18n="bandP">Wearers of the Align System average a measurable reduction in forward-head posture and reported upper-back discomfort within 14 days.</p>
       </div>
       <div class="posture-meter">
-        <div class="row"><span>Week 1 — Baseline</span><span>58%</span></div>
+        <div class="row"><span data-i18n="w1">Week 1 — Baseline</span><span>58%</span></div>
         <div class="bar"><i style="width:58%"></i></div>
-        <div class="row"><span>Week 4 — Aligned</span><span>91%</span></div>
+        <div class="row"><span data-i18n="w4">Week 4 — Aligned</span><span>91%</span></div>
         <div class="bar"><i style="width:91%"></i></div>
       </div>
     </div>
@@ -342,24 +378,24 @@
 <section id="reviews">
   <div class="container">
     <div class="section-head">
-      <span class="tag">Customer Voices</span>
-      <h2>Bodies that feel the difference.</h2>
+      <span class="tag" data-i18n="revTag">Customer Voices</span>
+      <h2 data-i18n="revH2">Bodies that feel the difference.</h2>
     </div>
     <div class="reviews">
       <div class="review">
         <div class="stars">★★★★★</div>
-        <p>"After a decade at a desk, the Align Long Sleeve genuinely retrained my shoulders. I catch myself sitting tall without thinking about it."</p>
-        <div class="reviewer"><div class="avatar">MK</div><div><strong>Marta K.</strong><span>Product Designer, Berlin</span></div></div>
+        <p data-i18n="r1">"After a decade at a desk, the Align Long Sleeve genuinely retrained my shoulders. I catch myself sitting tall without thinking about it."</p>
+        <div class="reviewer"><div class="avatar">MK</div><div><strong>Marta K.</strong><span data-i18n="r1role">Product Designer, Berlin</span></div></div>
       </div>
       <div class="review">
         <div class="stars">★★★★★</div>
-        <p>"I was skeptical of 'posture clothing' but the fit assessment was surgical. The Lumbar Base Layer is now under everything I wear."</p>
-        <div class="reviewer"><div class="avatar">DO</div><div><strong>David O.</strong><span>Physiotherapy Patient, London</span></div></div>
+        <p data-i18n="r2">"I was skeptical of 'posture clothing' but the fit assessment was surgical. The Lumbar Base Layer is now under everything I wear."</p>
+        <div class="reviewer"><div class="avatar">DO</div><div><strong>David O.</strong><span data-i18n="r2role">Physiotherapy Patient, London</span></div></div>
       </div>
       <div class="review">
         <div class="stars">★★★★★</div>
-        <p>"Beautiful, minimal, and it works. The feedback thread buzzes when I hunch over my laptop — my posture score is up 33 points."</p>
-        <div class="reviewer"><div class="avatar">AS</div><div><strong>Aisha S.</strong><span>Software Engineer, Toronto</span></div></div>
+        <p data-i18n="r3">"Beautiful, minimal, and it works. The feedback thread buzzes when I hunch over my laptop — my posture score is up 33 points."</p>
+        <div class="reviewer"><div class="avatar">AS</div><div><strong>Aisha S.</strong><span data-i18n="r3role">Software Engineer, Toronto</span></div></div>
       </div>
     </div>
   </div>
@@ -368,11 +404,11 @@
 <!-- NEWSLETTER -->
 <section id="join">
   <div class="container join-inner">
-    <h2>Get your free posture assessment</h2>
-    <p>Join the list for early access to new drops, fit research, and ergonomic living guides.</p>
+    <h2 data-i18n="joinH">Get your free posture assessment</h2>
+    <p data-i18n="joinP">Join the list for early access to new drops, fit research, and ergonomic living guides.</p>
     <form class="join-form" id="newsForm">
       <input type="email" placeholder="you@example.com" required>
-      <button type="submit">Subscribe</button>
+      <button type="submit" data-i18n="subscribe">Subscribe</button>
     </form>
   </div>
 </section>
@@ -383,24 +419,24 @@
     <div class="foot-grid">
       <div>
         <img class="foot-logo" src="assets/logo-wordmark.png" alt="Anthropometric">
-        <p>Apparel calibrated to human anatomy. Designed in Copenhagen, worn everywhere a spine needs support.</p>
+        <p data-i18n="footAbout">Apparel calibrated to human anatomy. Designed in Copenhagen, worn everywhere a spine needs support.</p>
       </div>
       <div>
-        <h4>Shop</h4>
-        <ul><li><a href="#shop">Tops</a></li><li><a href="#shop">Bottoms</a></li><li><a href="#shop">Layers</a></li><li><a href="#shop">Accessories</a></li></ul>
+        <h4 data-i18n="fh_shop">Shop</h4>
+        <ul><li><a href="#shop" data-i18n="f_tops">Tops</a></li><li><a href="#shop" data-i18n="f_bottoms">Bottoms</a></li><li><a href="#shop" data-i18n="f_layers">Layers</a></li><li><a href="#shop" data-i18n="f_acc">Accessories</a></li></ul>
       </div>
       <div>
-        <h4>Company</h4>
-        <ul><li><a href="#technology">Technology</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul>
+        <h4 data-i18n="fh_company">Company</h4>
+        <ul><li><a href="#technology" data-i18n="nav_tech">Technology</a></li><li><a href="#reviews" data-i18n="nav_reviews">Reviews</a></li><li><a href="#" data-i18n="careers">Careers</a></li><li><a href="#" data-i18n="press">Press</a></li></ul>
       </div>
       <div>
-        <h4>Support</h4>
-        <ul><li><a href="#">Size & Fit Guide</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul>
+        <h4 data-i18n="fh_support">Support</h4>
+        <ul><li><a href="#" data-i18n="sizeFit">Size & Fit Guide</a></li><li><a href="#" data-i18n="shipping">Shipping</a></li><li><a href="#" data-i18n="returns">Returns</a></li><li><a href="#" data-i18n="contact">Contact</a></li></ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Anthropometric ApS. All rights reserved.</span>
-      <span>Privacy · Terms · Cookies</span>
+      <span data-i18n="rights">© 2026 Anthropometric ApS. All rights reserved.</span>
+      <span data-i18n="legal">Privacy · Terms · Cookies</span>
     </div>
   </div>
 </footer>
@@ -408,11 +444,11 @@
 <!-- CART -->
 <div class="drawer-overlay" id="overlay"></div>
 <aside class="drawer">
-  <div class="drawer-head"><h3>Your Cart</h3><button class="close-x" id="closeCart">✕</button></div>
+  <div class="drawer-head"><h3 data-i18n="drawerTitle">Your Cart</h3><button class="close-x" id="closeCart">✕</button></div>
   <div class="drawer-items" id="cartItems"></div>
   <div class="drawer-foot">
-    <div class="total-row"><span>Total</span><span id="cartTotal">$0.00</span></div>
-    <button class="checkout-btn" id="checkoutBtn">Checkout →</button>
+    <div class="total-row"><span data-i18n="total">Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="checkout-btn" id="checkoutBtn" data-i18n="checkout">Checkout →</button>
   </div>
 </aside>
 
@@ -429,6 +465,401 @@ function applyTheme(theme){
 const savedTheme = localStorage.getItem('ant-theme');
 applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 themeToggle.onclick = () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+
+/* ---------- Languages ---------- */
+const T = {
+en:{
+  title:`Anthropometric — Ergonomic Posture Apparel`,
+  announce:`Free ergonomic fit assessment with every order · 30-day posture guarantee`,
+  nav_shop:`Shop`, nav_tech:`Technology`, nav_reviews:`Reviews`, nav_join:`Join`,
+  theme:`Toggle dark mode`, langLabel:`Language`, curLabel:`Currency`, cart:`Cart`,
+  eyebrow:`Posture-First Apparel`,
+  h1:`Clothing engineered for the <em>human form</em>.`,
+  lead:`Anthropometric garments use anatomical mapping and adaptive tension panels to guide your body into its correct ergonomic alignment — comfortably, all day long.`,
+  ctaShop:`Shop the Collection →`, ctaHow:`How it works`,
+  stat1:`Aligned customers`, stat2:`Report less back strain`, stat3:`Average rating`,
+  hcTitle:`Alignment Sensor Tee`, hcText:`Live posture feedback, woven into the fabric.`,
+  fb1:`Spine: Optimal`, fb2:`⬆ Shoulders lifted 3°`,
+  marquee:[`Engineered fit`,`Anatomical mapping`,`Adaptive support`,`All-day comfort`,`Clinically informed`,`Sustainable fabrics`],
+  shopTag:`The Collection`, shopH2:`Built around your skeleton, not a size chart.`,
+  shopP:`Every piece is graded against 42 body landmarks to support natural curvature and joint neutrality.`,
+  f_all:`All`, f_tops:`Tops`, f_bottoms:`Bottoms`, f_layers:`Layers`, f_acc:`Accessories`,
+  techTag:`Our Technology`, techH2:`Anthropometrics, applied to thread.`,
+  techP:`We measure real bodies — thousands of them — to design garments that hold you in their strongest shape.`,
+  t1h:`42-Point Body Mapping`, t1p:`Our fit engine scans 42 skeletal landmarks to grade each size, so seams sit exactly where your body needs support.`,
+  t2h:`Adaptive Tension Panels`, t2p:`Directional knit zones apply gentle, graduated pressure that cues shoulders back and hips into neutral — without restriction.`,
+  t3h:`Posture Feedback Thread`, t3p:`Conductive fibres in select pieces pair with the app to nudge you when you slouch, and celebrate when you don't.`,
+  bandH:`Measured improvement, week over week.`,
+  bandP:`Wearers of the Align System average a measurable reduction in forward-head posture and reported upper-back discomfort within 14 days.`,
+  w1:`Week 1 — Baseline`, w4:`Week 4 — Aligned`,
+  revTag:`Customer Voices`, revH2:`Bodies that feel the difference.`,
+  r1:`"After a decade at a desk, the Align Long Sleeve genuinely retrained my shoulders. I catch myself sitting tall without thinking about it."`,
+  r2:`"I was skeptical of 'posture clothing' but the fit assessment was surgical. The Lumbar Base Layer is now under everything I wear."`,
+  r3:`"Beautiful, minimal, and it works. The feedback thread buzzes when I hunch over my laptop — my posture score is up 33 points."`,
+  r1role:`Product Designer, Berlin`, r2role:`Physiotherapy Patient, London`, r3role:`Software Engineer, Toronto`,
+  joinH:`Get your free posture assessment`, joinP:`Join the list for early access to new drops, fit research, and ergonomic living guides.`, subscribe:`Subscribe`,
+  footAbout:`Apparel calibrated to human anatomy. Designed in Copenhagen, worn everywhere a spine needs support.`,
+  fh_shop:`Shop`, fh_company:`Company`, fh_support:`Support`,
+  careers:`Careers`, press:`Press`, sizeFit:`Size & Fit Guide`, shipping:`Shipping`, returns:`Returns`, contact:`Contact`,
+  rights:`© 2026 Anthropometric ApS. All rights reserved.`, legal:`Privacy · Terms · Cookies`,
+  drawerTitle:`Your Cart`, total:`Total`, checkout:`Checkout →`, addCart:`Add to cart`,
+  added:`Added to cart ✓`, empty:`Your cart is empty`, cartEmpty:`Your cart is empty.<br>Your spine is waiting. 🧍`,
+  demo:`Checkout is a demo — but great posture is real ✓`, welcome:`Welcome to the aligned club ✓`,
+  badges:{Bestseller:`Bestseller`,New:`New`,Sale:`Sale`,Tech:`Tech`},
+  cats:{"Posture Tops":`Posture Tops`,"Posture Bottoms":`Posture Bottoms`,"Support":`Support`,"Posture Layers":`Posture Layers`,"Accessories":`Accessories`},
+  products:{
+    1:[`Align Long Sleeve`,`Graduated tension across the scapulae cues shoulders open.`],
+    2:[`Lumbar Base Layer`,`Core-hugging knit supports the natural lordotic curve.`],
+    3:[`Ergo Rib Tee`,`Everyday tee with shoulder-lift mapping woven in.`],
+    4:[`Neutral Hip Trouser`,`Waistband geometry keeps the pelvis in neutral alignment.`],
+    5:[`Gait Flex Jogger`,`Ankle-to-hip stretch mapped to your walking stride.`],
+    6:[`Scapula Support Bra`,`Lift and settle — engineered for thoracic extension.`],
+    7:[`Alignment Zip Hoodie`,`Structured shoulders hold frame even when you relax.`],
+    8:[`Cervical Collar Knit`,`Gentle neck-stack warmth for screen-heavy days.`],
+    9:[`Feedback Thread Kit`,`Clip-in conductive thread pairs with the posture app.`],
+    10:[`Ergonomic Seat Wedge`,`Portable pelvis tilt — sit tall on any chair.`],
+    11:[`Wrist Neutral Sleeves`,`Mild compression keeps typing wrists in line.`],
+    12:[`Align Crew Socks (2-pk)`,`Arch-mapped cushioning for grounded stance.`]
+  }
+},
+ar:{
+  title:`Anthropometric — ملابس لوضعية جسم صحيحة`,
+  announce:`تقييم مجاني لملاءمة الجسم مع كل طلب · ضمان الوضعية الصحيحة لمدة 30 يومًا`,
+  nav_shop:`المتجر`, nav_tech:`التقنية`, nav_reviews:`التقييمات`, nav_join:`انضم إلينا`,
+  theme:`تبديل الوضع الداكن`, langLabel:`اللغة`, curLabel:`العملة`, cart:`السلة`,
+  eyebrow:`ملابس تضع وضعية الجسم أولًا`,
+  h1:`ملابس مصمَّمة لتناسب <em>الجسم البشري</em>.`,
+  lead:`تستخدم ملابس Anthropometric الخرائط التشريحية وألواح الشد المتكيّفة لتوجيه جسمك إلى وضعيته الصحيحة المريحة — براحة تامة طوال اليوم.`,
+  ctaShop:`تسوّق المجموعة ←`, ctaHow:`كيف تعمل`,
+  stat1:`عميل بوضعية سليمة`, stat2:`يلاحظون ألمًا أقل في الظهر`, stat3:`متوسط التقييم`,
+  hcTitle:`تيشيرت استشعار الوضعية`, hcText:`ملاحظات فورية عن وضعيتك، منسوجة داخل القماش.`,
+  fb1:`العمود الفقري: مثالي`, fb2:`⬆ الكتفان مرفوعان 3°`,
+  marquee:[`قَصّة مهندسة بدقة`,`رسم تشريحي للجسم`,`دعم متكيّف`,`راحة طوال اليوم`,`مبنية على معرفة سريرية`,`أقمشة مستدامة`],
+  shopTag:`المجموعة`, shopH2:`مصمَّمة حول هيكلك العظمي، لا حول جدول المقاسات.`,
+  shopP:`كل قطعة مُعايَرة وفق 42 نقطة تشريحية لدعم الانحناءات الطبيعية وحيادية المفاصل.`,
+  f_all:`الكل`, f_tops:`الأعلى`, f_bottoms:`الأسفل`, f_layers:`الطبقات`, f_acc:`الإكسسوارات`,
+  techTag:`تقنيتنا`, techH2:`علم قياس الجسم، مطبّقًا على الخيط.`,
+  techP:`نقيس أجسامًا حقيقية — بالآلاف — لنصمّم ملابس تحافظ على جسمك في أقوى وضعية له.`,
+  t1h:`رسم الجسم بـ 42 نقطة`, t1p:`يفحص محرك الملاءمة لدينا 42 نقطة هيكلية لتحديد كل مقاس، فتقع الخياطات تمامًا حيث يحتاج جسمك إلى الدعم.`,
+  t2h:`ألواح شدّ متكيّفة`, t2p:`مناطق حياكة اتجاهية تمنح ضغطًا لطيفًا ومتدرجًا يوجّه الكتفين للخلف والوركين إلى الوضع المحايد — دون تقييد.`,
+  t3h:`خيط التنبيه بالوضعية`, t3p:`ألياف موصلة في بعض القطع تتصل بالتطبيق لتنبّهك عند الانحناء وتحتفل معك عندما تستقيم.`,
+  bandH:`تحسّن يمكن قياسه، أسبوعًا بعد أسبوع.`,
+  bandP:`يحقق مرتدو نظام Align في المتوسط انخفاضًا ملحوظًا في وضعية الرأس المائل للأمام وفي آلام أعلى الظهر خلال 14 يومًا.`,
+  w1:`الأسبوع 1 — نقطة البداية`, w4:`الأسبوع 4 — وضعية سليمة`,
+  revTag:`آراء العملاء`, revH2:`أجسام تشعر بالفرق.`,
+  r1:`“بعد عشر سنوات على المكتب، أعاد قميص Align بالأكمام الطويلة تدريب كتفيّ فعلًا. ألاحظ أنني أجلس منتصبة دون أن أفكر في ذلك.”`,
+  r2:`“كنت متشككًا في «ملابس الوضعية»، لكن تقييم الملاءمة كان دقيقًا للغاية. أصبحت طبقة Lumbar الأساسية تحت كل ما أرتديه.”`,
+  r3:`“أنيقة وبسيطة وفعّالة. يهتز خيط التنبيه عندما أنحني فوق حاسوبي المحمول — وارتفعت درجة وضعيتي 33 نقطة.”`,
+  r1role:`مصممة منتجات، برلين`, r2role:`مريض علاج طبيعي، لندن`, r3role:`مهندسة برمجيات، تورنتو`,
+  joinH:`احصل على تقييم مجاني لوضعيتك`, joinP:`انضم إلى القائمة للوصول المبكر إلى الإصدارات الجديدة وأبحاث الملاءمة وأدلة الحياة المريحة.`, subscribe:`اشترك`,
+  footAbout:`ملابس مُعايَرة وفق تشريح الإنسان. صُمّمت في كوبنهاغن ويرتديها كل من يحتاج عموده الفقري إلى الدعم.`,
+  fh_shop:`المتجر`, fh_company:`الشركة`, fh_support:`الدعم`,
+  careers:`الوظائف`, press:`الصحافة`, sizeFit:`دليل المقاسات والملاءمة`, shipping:`الشحن`, returns:`الإرجاع`, contact:`تواصل معنا`,
+  rights:`© 2026 Anthropometric ApS. جميع الحقوق محفوظة.`, legal:`الخصوصية · الشروط · ملفات تعريف الارتباط`,
+  drawerTitle:`سلتك`, total:`الإجمالي`, checkout:`إتمام الشراء ←`, addCart:`أضف إلى السلة`,
+  added:`تمت الإضافة إلى السلة ✓`, empty:`سلتك فارغة`, cartEmpty:`سلتك فارغة.<br>عمودك الفقري في انتظارك. 🧍`,
+  demo:`الدفع تجريبي — لكن الوضعية الصحيحة حقيقية ✓`, welcome:`أهلًا بك في نادي الوضعية السليمة ✓`,
+  badges:{Bestseller:`الأكثر مبيعًا`,New:`جديد`,Sale:`تخفيض`,Tech:`تقنية`},
+  cats:{"Posture Tops":`قمصان الوضعية`,"Posture Bottoms":`بناطيل الوضعية`,"Support":`دعم`,"Posture Layers":`طبقات الوضعية`,"Accessories":`إكسسوارات`},
+  products:{
+    1:[`قميص Align بأكمام طويلة`,`شدّ متدرّج على لوحي الكتف يفتح الكتفين.`],
+    2:[`طبقة Lumbar الأساسية`,`حياكة تلتف حول الجذع تدعم انحناء أسفل الظهر الطبيعي.`],
+    3:[`تيشيرت Ergo المضلّع`,`تيشيرت يومي بخرائط رفع الكتفين منسوجة فيه.`],
+    4:[`بنطال Neutral للورك`,`هندسة حزام الخصر تُبقي الحوض في وضع محايد.`],
+    5:[`بنطال جوغر Gait Flex`,`شدّ من الكاحل إلى الورك مُصمَّم وفق خطوات مشيك.`],
+    6:[`حمالة Scapula للدعم`,`رفع واستقرار — مصمَّمة لتمديد أعلى الظهر.`],
+    7:[`هودي Alignment بسحّاب`,`أكتاف مُهيكلة تحافظ على القوام حتى وأنت مسترخٍ.`],
+    8:[`تريكو Cervical للرقبة`,`دفء لطيف يدعم محاذاة الرقبة في أيام العمل أمام الشاشات.`],
+    9:[`طقم خيط التنبيه`,`خيط موصل بمشبك يتصل بتطبيق الوضعية.`],
+    10:[`وسادة الجلوس الإرغونومية`,`إمالة محمولة للحوض — اجلس منتصبًا على أي كرسي.`],
+    11:[`أكمام المعصم المحايدة`,`ضغط خفيف يُبقي معصميك في وضع سليم أثناء الكتابة.`],
+    12:[`جوارب Align (عبوة من 2)`,`تبطين مُصمَّم وفق قوس القدم لثبات الوقفة.`]
+  }
+},
+fr:{
+  title:`Anthropometric — Vêtements de posture ergonomique`,
+  announce:`Évaluation ergonomique gratuite avec chaque commande · Garantie posture 30 jours`,
+  nav_shop:`Boutique`, nav_tech:`Technologie`, nav_reviews:`Avis`, nav_join:`Rejoindre`,
+  theme:`Basculer en mode sombre`, langLabel:`Langue`, curLabel:`Devise`, cart:`Panier`,
+  eyebrow:`Vêtements pensés pour la posture`,
+  h1:`Des vêtements conçus pour le <em>corps humain</em>.`,
+  lead:`Les vêtements Anthropometric utilisent la cartographie anatomique et des panneaux de tension adaptatifs pour guider votre corps vers son alignement ergonomique idéal — confortablement, toute la journée.`,
+  ctaShop:`Découvrir la collection →`, ctaHow:`Comment ça marche`,
+  stat1:`Clients alignés`, stat2:`Moins de tensions dorsales`, stat3:`Note moyenne`,
+  hcTitle:`T-shirt capteur d'alignement`, hcText:`Un retour de posture en direct, tissé dans le tissu.`,
+  fb1:`Colonne : optimale`, fb2:`⬆ Épaules relevées de 3°`,
+  marquee:[`Coupe étudiée`,`Cartographie anatomique`,`Soutien adaptatif`,`Confort toute la journée`,`Conçu avec des cliniciens`,`Tissus durables`],
+  shopTag:`La collection`, shopH2:`Pensée autour de votre squelette, pas d'un guide des tailles.`,
+  shopP:`Chaque pièce est calibrée sur 42 repères corporels pour soutenir les courbures naturelles et la neutralité articulaire.`,
+  f_all:`Tout`, f_tops:`Hauts`, f_bottoms:`Bas`, f_layers:`Couches`, f_acc:`Accessoires`,
+  techTag:`Notre technologie`, techH2:`L'anthropométrie, appliquée au fil.`,
+  techP:`Nous mesurons de vrais corps — des milliers — pour concevoir des vêtements qui vous maintiennent dans votre position la plus forte.`,
+  t1h:`Cartographie en 42 points`, t1p:`Notre moteur de coupe analyse 42 repères squelettiques pour graduer chaque taille : les coutures se placent exactement là où votre corps a besoin de soutien.`,
+  t2h:`Panneaux de tension adaptatifs`, t2p:`Des zones de tricot directionnelles exercent une pression douce et progressive qui ramène les épaules en arrière et les hanches en position neutre — sans contrainte.`,
+  t3h:`Fil de retour posture`, t3p:`Des fibres conductrices intégrées à certaines pièces se connectent à l'appli pour vous alerter quand vous vous affaissez, et vous féliciter quand ce n'est pas le cas.`,
+  bandH:`Une amélioration mesurable, semaine après semaine.`,
+  bandP:`Les porteurs du système Align constatent en moyenne une réduction mesurable de la posture de tête en avant et des gênes du haut du dos en 14 jours.`,
+  w1:`Semaine 1 — Point de départ`, w4:`Semaine 4 — Aligné`,
+  revTag:`La parole aux clients`, revH2:`Des corps qui sentent la différence.`,
+  r1:`« Après dix ans devant un bureau, le Align à manches longues a vraiment rééduqué mes épaules. Je me surprends à me tenir droite sans y penser. »`,
+  r2:`« J'étais sceptique face aux vêtements de posture, mais l'évaluation de la coupe était d'une précision chirurgicale. La couche Lumbar est désormais sous tout ce que je porte. »`,
+  r3:`« Beau, minimaliste, et efficace. Le fil de retour vibre quand je me voûte devant mon ordinateur — mon score de posture a gagné 33 points. »`,
+  r1role:`Designer produit, Berlin`, r2role:`Patient en kinésithérapie, Londres`, r3role:`Ingénieure logiciel, Toronto`,
+  joinH:`Recevez votre évaluation posturale gratuite`, joinP:`Rejoignez la liste pour un accès anticipé aux nouveautés, aux études sur la coupe et aux guides de vie ergonomique.`, subscribe:`S'abonner`,
+  footAbout:`Des vêtements calibrés sur l'anatomie humaine. Conçus à Copenhague, portés partout où une colonne a besoin de soutien.`,
+  fh_shop:`Boutique`, fh_company:`Entreprise`, fh_support:`Assistance`,
+  careers:`Carrières`, press:`Presse`, sizeFit:`Guide des tailles`, shipping:`Livraison`, returns:`Retours`, contact:`Contact`,
+  rights:`© 2026 Anthropometric ApS. Tous droits réservés.`, legal:`Confidentialité · Conditions · Cookies`,
+  drawerTitle:`Votre panier`, total:`Total`, checkout:`Paiement →`, addCart:`Ajouter au panier`,
+  added:`Ajouté au panier ✓`, empty:`Votre panier est vide`, cartEmpty:`Votre panier est vide.<br>Votre colonne vous attend. 🧍`,
+  demo:`Le paiement est une démo — mais une bonne posture, elle, est réelle ✓`, welcome:`Bienvenue dans le club des alignés ✓`,
+  badges:{Bestseller:`Best-seller`,New:`Nouveau`,Sale:`Promo`,Tech:`Tech`},
+  cats:{"Posture Tops":`Hauts posture`,"Posture Bottoms":`Bas posture`,"Support":`Soutien`,"Posture Layers":`Couches posture`,"Accessories":`Accessoires`},
+  products:{
+    1:[`Manches longues Align`,`Une tension progressive sur les omoplates ouvre les épaules.`],
+    2:[`Couche de base Lumbar`,`Un tricot près du corps soutient la courbure lombaire naturelle.`],
+    3:[`T-shirt côtelé Ergo`,`T-shirt du quotidien avec cartographie de relevé d'épaules intégrée.`],
+    4:[`Pantalon Neutral Hip`,`La géométrie de la ceinture maintient le bassin en alignement neutre.`],
+    5:[`Jogger Gait Flex`,`Un étirement cheville-hanche calqué sur votre foulée.`],
+    6:[`Brassière Scapula Support`,`Relève et stabilise — conçue pour l'extension thoracique.`],
+    7:[`Sweat zippé Alignment`,`Des épaules structurées qui gardent la tenue même au repos.`],
+    8:[`Tricot col Cervical`,`Une chaleur douce qui aligne la nuque pour les journées sur écran.`],
+    9:[`Kit fil de retour`,`Un fil conducteur à clipser, relié à l'appli de posture.`],
+    10:[`Coin d'assise ergonomique`,`Inclinaison du bassin portable — asseyez-vous droit sur n'importe quelle chaise.`],
+    11:[`Manchons poignets neutres`,`Une légère compression garde vos poignets alignés en tapant.`],
+    12:[`Chaussettes Align (lot de 2)`,`Amorti calqué sur la voûte plantaire pour un appui bien ancré.`]
+  }
+},
+es:{
+  title:`Anthropometric — Ropa de postura ergonómica`,
+  announce:`Evaluación ergonómica gratuita con cada pedido · Garantía de postura de 30 días`,
+  nav_shop:`Tienda`, nav_tech:`Tecnología`, nav_reviews:`Opiniones`, nav_join:`Únete`,
+  theme:`Cambiar a modo oscuro`, langLabel:`Idioma`, curLabel:`Moneda`, cart:`Carrito`,
+  eyebrow:`Ropa que prioriza la postura`,
+  h1:`Ropa diseñada para el <em>cuerpo humano</em>.`,
+  lead:`Las prendas de Anthropometric usan mapeo anatómico y paneles de tensión adaptativos para guiar tu cuerpo hacia su alineación ergonómica correcta, con comodidad durante todo el día.`,
+  ctaShop:`Ver la colección →`, ctaHow:`Cómo funciona`,
+  stat1:`Clientes alineados`, stat2:`Notan menos tensión de espalda`, stat3:`Valoración media`,
+  hcTitle:`Camiseta sensor de alineación`, hcText:`Retroalimentación postural en vivo, tejida en la tela.`,
+  fb1:`Columna: óptima`, fb2:`⬆ Hombros elevados 3°`,
+  marquee:[`Ajuste diseñado`,`Mapeo anatómico`,`Soporte adaptativo`,`Comodidad todo el día`,`Con base clínica`,`Tejidos sostenibles`],
+  shopTag:`La colección`, shopH2:`Pensada para tu esqueleto, no para una tabla de tallas.`,
+  shopP:`Cada prenda se gradúa con 42 puntos corporales para respetar la curvatura natural y la neutralidad articular.`,
+  f_all:`Todo`, f_tops:`Parte de arriba`, f_bottoms:`Parte de abajo`, f_layers:`Capas`, f_acc:`Accesorios`,
+  techTag:`Nuestra tecnología`, techH2:`La antropometría, aplicada al hilo.`,
+  techP:`Medimos cuerpos reales —miles de ellos— para diseñar prendas que te mantengan en tu forma más fuerte.`,
+  t1h:`Mapeo corporal de 42 puntos`, t1p:`Nuestro motor de ajuste analiza 42 puntos del esqueleto para graduar cada talla, de modo que las costuras queden justo donde tu cuerpo necesita apoyo.`,
+  t2h:`Paneles de tensión adaptativos`, t2p:`Zonas de punto direccional aplican una presión suave y gradual que lleva los hombros hacia atrás y las caderas a posición neutra, sin restringir.`,
+  t3h:`Hilo de retroalimentación postural`, t3p:`Fibras conductoras en prendas seleccionadas se conectan con la app para avisarte cuando te encorvas y celebrar cuando no.`,
+  bandH:`Mejora medible, semana a semana.`,
+  bandP:`Quienes usan el sistema Align logran en promedio una reducción medible de la postura de cabeza adelantada y de las molestias en la parte alta de la espalda en 14 días.`,
+  w1:`Semana 1 — Punto de partida`, w4:`Semana 4 — Alineado`,
+  revTag:`Voces de clientes`, revH2:`Cuerpos que notan la diferencia.`,
+  r1:`“Después de diez años en un escritorio, la Align de manga larga me reeducó los hombros de verdad. Me descubro sentada erguida sin pensarlo.”`,
+  r2:`“Era escéptico con la ropa de postura, pero la evaluación de ajuste fue quirúrgica. La capa Lumbar ahora va debajo de todo lo que me pongo.”`,
+  r3:`“Bonita, minimalista y funciona. El hilo vibra cuando me encorvo sobre el portátil; mi puntuación de postura subió 33 puntos.”`,
+  r1role:`Diseñadora de producto, Berlín`, r2role:`Paciente de fisioterapia, Londres`, r3role:`Ingeniera de software, Toronto`,
+  joinH:`Consigue tu evaluación postural gratuita`, joinP:`Únete a la lista para acceso anticipado a novedades, investigación de ajuste y guías de vida ergonómica.`, subscribe:`Suscribirme`,
+  footAbout:`Ropa calibrada con la anatomía humana. Diseñada en Copenhague, para quien necesite apoyo para su columna en cualquier lugar.`,
+  fh_shop:`Tienda`, fh_company:`Empresa`, fh_support:`Ayuda`,
+  careers:`Empleo`, press:`Prensa`, sizeFit:`Guía de tallas y ajuste`, shipping:`Envíos`, returns:`Devoluciones`, contact:`Contacto`,
+  rights:`© 2026 Anthropometric ApS. Todos los derechos reservados.`, legal:`Privacidad · Términos · Cookies`,
+  drawerTitle:`Tu carrito`, total:`Total`, checkout:`Pagar →`, addCart:`Añadir al carrito`,
+  added:`Añadido al carrito ✓`, empty:`Tu carrito está vacío`, cartEmpty:`Tu carrito está vacío.<br>Tu columna te espera. 🧍`,
+  demo:`El pago es una demo, pero una buena postura es real ✓`, welcome:`Te damos la bienvenida al club de los alineados ✓`,
+  badges:{Bestseller:`Más vendido`,New:`Novedad`,Sale:`Oferta`,Tech:`Tech`},
+  cats:{"Posture Tops":`Arriba posturales`,"Posture Bottoms":`Abajo posturales`,"Support":`Soporte`,"Posture Layers":`Capas posturales`,"Accessories":`Accesorios`},
+  products:{
+    1:[`Manga larga Align`,`La tensión gradual sobre las escápulas abre los hombros.`],
+    2:[`Capa base Lumbar`,`Un tejido ceñido al torso sostiene la curva lumbar natural.`],
+    3:[`Camiseta Ergo Rib`,`Camiseta diaria con mapeo de elevación de hombros integrado.`],
+    4:[`Pantalón Neutral Hip`,`La geometría de la cintura mantiene la pelvis en alineación neutra.`],
+    5:[`Jogger Gait Flex`,`Estiramiento de tobillo a cadera adaptado a tu zancada.`],
+    6:[`Top Scapula Support`,`Eleva y asienta; diseñado para la extensión torácica.`],
+    7:[`Sudadera con cremallera Alignment`,`Hombros estructurados que mantienen la forma incluso en reposo.`],
+    8:[`Punto Cervical de cuello`,`Calidez suave que alinea el cuello en días de mucha pantalla.`],
+    9:[`Kit de hilo de retroalimentación`,`Hilo conductor con clip que se conecta a la app de postura.`],
+    10:[`Cuña de asiento ergonómica`,`Inclinación pélvica portátil: siéntate erguido en cualquier silla.`],
+    11:[`Muñequeras neutras`,`Compresión suave que mantiene alineadas las muñecas al teclear.`],
+    12:[`Calcetines Align (pack de 2)`,`Amortiguación según el arco del pie para una pisada firme.`]
+  }
+},
+de:{
+  title:`Anthropometric — Ergonomische Haltungsbekleidung`,
+  announce:`Kostenlose ergonomische Passformanalyse bei jeder Bestellung · 30 Tage Haltungsgarantie`,
+  nav_shop:`Shop`, nav_tech:`Technologie`, nav_reviews:`Bewertungen`, nav_join:`Newsletter`,
+  theme:`Dunkelmodus umschalten`, langLabel:`Sprache`, curLabel:`Währung`, cart:`Warenkorb`,
+  eyebrow:`Bekleidung mit Haltung`,
+  h1:`Kleidung, entwickelt für den <em>menschlichen Körper</em>.`,
+  lead:`Anthropometric-Kleidung nutzt anatomisches Mapping und adaptive Spannungspaneele, um deinen Körper in seine richtige ergonomische Ausrichtung zu führen — angenehm, den ganzen Tag.`,
+  ctaShop:`Kollektion ansehen →`, ctaHow:`So funktioniert's`,
+  stat1:`Aufgerichtete Kunden`, stat2:`Weniger Rückenbelastung`, stat3:`Durchschnittsbewertung`,
+  hcTitle:`Alignment-Sensor-Shirt`, hcText:`Haltungsfeedback in Echtzeit, ins Gewebe eingewoben.`,
+  fb1:`Wirbelsäule: optimal`, fb2:`⬆ Schultern um 3° angehoben`,
+  marquee:[`Entwickelte Passform`,`Anatomisches Mapping`,`Adaptive Unterstützung`,`Komfort den ganzen Tag`,`Klinisch fundiert`,`Nachhaltige Stoffe`],
+  shopTag:`Die Kollektion`, shopH2:`Gebaut um dein Skelett, nicht um eine Größentabelle.`,
+  shopP:`Jedes Teil wird anhand von 42 Körperpunkten abgestuft, um die natürliche Krümmung und Gelenkneutralität zu unterstützen.`,
+  f_all:`Alle`, f_tops:`Oberteile`, f_bottoms:`Hosen`, f_layers:`Layer`, f_acc:`Zubehör`,
+  techTag:`Unsere Technologie`, techH2:`Anthropometrie, auf Faden gebracht.`,
+  techP:`Wir vermessen echte Körper — Tausende — und entwickeln Kleidung, die dich in deiner stärksten Form hält.`,
+  t1h:`42-Punkte-Körpermapping`, t1p:`Unsere Passform-Engine erfasst 42 Skelettpunkte für die Größenabstufung, damit Nähte genau dort sitzen, wo dein Körper Halt braucht.`,
+  t2h:`Adaptive Spannungspaneele`, t2p:`Gerichtete Strickzonen üben sanften, abgestuften Druck aus, der die Schultern nach hinten und die Hüfte in die Neutralstellung führt — ohne einzuengen.`,
+  t3h:`Haltungs-Feedback-Faden`, t3p:`Leitfähige Fasern in ausgewählten Teilen verbinden sich mit der App, erinnern dich beim Zusammensacken und feiern dich, wenn du aufrecht bleibst.`,
+  bandH:`Messbare Verbesserung, Woche für Woche.`,
+  bandP:`Träger des Align-Systems verzeichnen im Schnitt innerhalb von 14 Tagen eine messbare Verringerung der Kopfvorhalte und der Beschwerden im oberen Rücken.`,
+  w1:`Woche 1 — Ausgangswert`, w4:`Woche 4 — Aufgerichtet`,
+  revTag:`Kundenstimmen`, revH2:`Körper, die den Unterschied spüren.`,
+  r1:`„Nach zehn Jahren am Schreibtisch hat das Align Langarmshirt meine Schultern tatsächlich neu trainiert. Ich sitze aufrecht, ohne darüber nachzudenken.“`,
+  r2:`„Ich war skeptisch gegenüber Haltungskleidung, aber die Passformanalyse war chirurgisch genau. Der Lumbar Base Layer trägt sich jetzt unter allem.“`,
+  r3:`„Schön, minimalistisch und es wirkt. Der Feedback-Faden vibriert, wenn ich mich über den Laptop beuge — mein Haltungswert ist um 33 Punkte gestiegen.“`,
+  r1role:`Produktdesignerin, Berlin`, r2role:`Physiotherapie-Patient, London`, r3role:`Softwareentwicklerin, Toronto`,
+  joinH:`Hol dir deine kostenlose Haltungsanalyse`, joinP:`Trag dich ein für frühen Zugang zu neuen Drops, Passform-Forschung und Ratgebern für ergonomisches Leben.`, subscribe:`Abonnieren`,
+  footAbout:`Bekleidung, abgestimmt auf die menschliche Anatomie. Entworfen in Kopenhagen, getragen überall dort, wo eine Wirbelsäule Halt braucht.`,
+  fh_shop:`Shop`, fh_company:`Unternehmen`, fh_support:`Support`,
+  careers:`Karriere`, press:`Presse`, sizeFit:`Größen- & Passformguide`, shipping:`Versand`, returns:`Rückgabe`, contact:`Kontakt`,
+  rights:`© 2026 Anthropometric ApS. Alle Rechte vorbehalten.`, legal:`Datenschutz · AGB · Cookies`,
+  drawerTitle:`Dein Warenkorb`, total:`Gesamt`, checkout:`Zur Kasse →`, addCart:`In den Warenkorb`,
+  added:`Zum Warenkorb hinzugefügt ✓`, empty:`Dein Warenkorb ist leer`, cartEmpty:`Dein Warenkorb ist leer.<br>Deine Wirbelsäule wartet. 🧍`,
+  demo:`Der Checkout ist eine Demo — aber gute Haltung ist echt ✓`, welcome:`Willkommen im Club der Aufrechten ✓`,
+  badges:{Bestseller:`Bestseller`,New:`Neu`,Sale:`Sale`,Tech:`Tech`},
+  cats:{"Posture Tops":`Haltungs-Oberteile`,"Posture Bottoms":`Haltungs-Hosen`,"Support":`Support`,"Posture Layers":`Haltungs-Layer`,"Accessories":`Zubehör`},
+  products:{
+    1:[`Align Langarmshirt`,`Abgestufte Spannung über den Schulterblättern öffnet die Schultern.`],
+    2:[`Lumbar Base Layer`,`Körpernah anliegendes Strickgewebe stützt die natürliche Lendenkrümmung.`],
+    3:[`Ergo Rib Shirt`,`Alltagsshirt mit eingewebtem Schulteraufrichtungs-Mapping.`],
+    4:[`Neutral Hip Hose`,`Die Bundgeometrie hält das Becken in neutraler Ausrichtung.`],
+    5:[`Gait Flex Jogger`,`Knöchel-bis-Hüfte-Dehnung, abgestimmt auf deinen Schrittrhythmus.`],
+    6:[`Scapula Support Top`,`Hebt und stabilisiert — entwickelt für die Brustwirbelstreckung.`],
+    7:[`Alignment Zip Hoodie`,`Strukturierte Schultern halten die Form, auch wenn du entspannst.`],
+    8:[`Cervical Kragenstrick`,`Sanfte Wärme für einen ausgerichteten Nacken an bildschirmintensiven Tagen.`],
+    9:[`Feedback-Faden-Set`,`Ansteckbarer Leitfaden, der sich mit der Haltungs-App verbindet.`],
+    10:[`Ergonomischer Sitzkeil`,`Tragbare Beckenneigung — sitz aufrecht auf jedem Stuhl.`],
+    11:[`Neutrale Handgelenkbänder`,`Leichte Kompression hält Handgelenke beim Tippen in Linie.`],
+    12:[`Align Crew Socken (2er-Pack)`,`Bogengeformte Polsterung für einen sicheren Stand.`]
+  }
+},
+zh:{
+  title:`Anthropometric — 人体工学姿势服饰`,
+  announce:`每笔订单赠送免费人体工学合身评估 · 30天姿势保障`,
+  nav_shop:`商店`, nav_tech:`技术`, nav_reviews:`评价`, nav_join:`加入`,
+  theme:`切换深色模式`, langLabel:`语言`, curLabel:`货币`, cart:`购物车`,
+  eyebrow:`姿势优先的服饰`,
+  h1:`为<em>人体</em>而设计的服装。`,
+  lead:`Anthropometric 服饰运用解剖学映射与自适应张力面板，引导你的身体回到正确的人体工学姿态——舒适地陪伴你一整天。`,
+  ctaShop:`选购系列 →`, ctaHow:`工作原理`,
+  stat1:`已矫正姿势的顾客`, stat2:`反馈背部压力减轻`, stat3:`平均评分`,
+  hcTitle:`姿势感应T恤`, hcText:`实时姿势反馈，织入面料之中。`,
+  fb1:`脊柱：最佳`, fb2:`⬆ 肩部抬高 3°`,
+  marquee:[`精准剪裁`,`解剖学映射`,`自适应支撑`,`全天舒适`,`临床参考`,`可持续面料`],
+  shopTag:`系列`, shopH2:`围绕你的骨骼打造，而非尺码表。`,
+  shopP:`每件单品都依据42个身体标记点分级，以支撑自然曲线与关节中立位。`,
+  f_all:`全部`, f_tops:`上装`, f_bottoms:`下装`, f_layers:`外层`, f_acc:`配件`,
+  techTag:`我们的技术`, techH2:`把人体测量学，织进每一根线。`,
+  techP:`我们测量了成千上万的真实身体，设计出让你保持最佳体态的服装。`,
+  t1h:`42点身体映射`, t1p:`我们的合身引擎扫描42个骨骼标记点来划分每个尺码，让接缝恰好落在你的身体需要支撑的位置。`,
+  t2h:`自适应张力面板`, t2p:`定向针织区域施加温和、渐进的压力，提示肩膀后展、髋部回到中立位——不会造成束缚。`,
+  t3h:`姿势反馈纱线`, t3p:`部分单品内置导电纤维，可与应用配对，在你驼背时提醒你，并在你保持良好姿势时为你喝彩。`,
+  bandH:`每周都有可衡量的改善。`,
+  bandP:`Align 系统的使用者平均在14天内，头部前倾姿势和上背部不适均有可衡量的减轻。`,
+  w1:`第1周 — 基线`, w4:`第4周 — 已矫正`,
+  revTag:`顾客心声`, revH2:`身体能感受到差别。`,
+  r1:`“在办公桌前坐了十年，Align 长袖上衣真的重新训练了我的肩膀。我发现自己不用刻意去想就能坐得笔直。”`,
+  r2:`“我曾怀疑所谓的‘姿势服饰’，但合身评估精准得惊人。Lumbar 基础层现在是我所有衣服里面的必备。”`,
+  r3:`“好看、极简，而且有效。我对着笔记本电脑驼背时，反馈纱线会震动——我的姿势评分提高了33分。”`,
+  r1role:`产品设计师，柏林`, r2role:`物理治疗患者，伦敦`, r3role:`软件工程师，多伦多`,
+  joinH:`领取你的免费姿势评估`, joinP:`加入名单，抢先了解新品发布、合身研究与人体工学生活指南。`, subscribe:`订阅`,
+  footAbout:`按人体解剖结构校准的服饰。设计于哥本哈根，穿向每一个需要脊柱支撑的地方。`,
+  fh_shop:`商店`, fh_company:`公司`, fh_support:`支持`,
+  careers:`招聘`, press:`媒体`, sizeFit:`尺码与合身指南`, shipping:`配送`, returns:`退换货`, contact:`联系我们`,
+  rights:`© 2026 Anthropometric ApS. 保留所有权利。`, legal:`隐私 · 条款 · Cookie`,
+  drawerTitle:`你的购物车`, total:`合计`, checkout:`去结算 →`, addCart:`加入购物车`,
+  added:`已加入购物车 ✓`, empty:`购物车是空的`, cartEmpty:`购物车是空的。<br>你的脊柱在等你。🧍`,
+  demo:`结账仅为演示——但良好的姿势是真实的 ✓`, welcome:`欢迎加入挺拔俱乐部 ✓`,
+  badges:{Bestseller:`热销`,New:`新品`,Sale:`特惠`,Tech:`科技`},
+  cats:{"Posture Tops":`姿势上装`,"Posture Bottoms":`姿势下装`,"Support":`支撑`,"Posture Layers":`姿势外层`,"Accessories":`配件`},
+  products:{
+    1:[`Align 长袖上衣`,`肩胛区渐进式张力，帮助肩膀打开。`],
+    2:[`Lumbar 基础层`,`贴合核心的针织结构，支撑自然的腰椎曲线。`],
+    3:[`Ergo 罗纹T恤`,`日常T恤，织入肩部抬升映射。`],
+    4:[`Neutral Hip 长裤`,`腰头几何结构使骨盆保持中立位。`],
+    5:[`Gait Flex 运动长裤`,`从脚踝到髋部的拉伸，依据你的步态映射。`],
+    6:[`Scapula 支撑内衣`,`托举并稳定——为胸椎伸展而设计。`],
+    7:[`Alignment 拉链连帽衫`,`结构化肩部，即使放松也保持挺拔。`],
+    8:[`Cervical 针织围领`,`温和保暖，助你在长时间看屏幕的日子保持颈部对齐。`],
+    9:[`反馈纱线套装`,`可夹式导电纱线，与姿势应用配对。`],
+    10:[`人体工学坐垫楔`,`便携式骨盆倾斜——在任何椅子上都能坐直。`],
+    11:[`中立位护腕套`,`轻度压缩，让打字时的手腕保持自然位置。`],
+    12:[`Align 中筒袜（2双装）`,`依足弓设计的缓震，带来稳稳的站姿。`]
+  }
+},
+arz:{
+  title:`Anthropometric — هدوم بتظبط وضعية جسمك`,
+  announce:`تقييم مجاني لمقاسك مع كل أوردر · ضمان الوضعية الصحيحة 30 يوم`,
+  nav_shop:`المتجر`, nav_tech:`التقنية`, nav_reviews:`الآراء`, nav_join:`انضم لينا`,
+  theme:`غيّر للوضع الداكن`, langLabel:`اللغة`, curLabel:`العملة`, cart:`السلة`,
+  eyebrow:`هدوم وضعية الجسم فيها الأول`,
+  h1:`هدوم متصممة على قد <em>جسم الإنسان</em>.`,
+  lead:`هدوم Anthropometric بتستخدم الخرائط التشريحية وألواح الشد المتكيّفة عشان توجّه جسمك لوضعيته الصحيحة المريحة — براحة طول اليوم.`,
+  ctaShop:`تسوّق المجموعة ←`, ctaHow:`بتشتغل إزاي`,
+  stat1:`عميل وضعيته اتظبطت`, stat2:`بيقولوا وجع الضهر قل`, stat3:`متوسط التقييم`,
+  hcTitle:`تيشيرت استشعار الوضعية`, hcText:`بيقولك وضعيتك عاملة إزاي لحظة بلحظة، متنسّج جوه القماش.`,
+  fb1:`العمود الفقري: تمام`, fb2:`⬆ الكتفين اترفعوا 3°`,
+  marquee:[`قَصّة متظبطة بالمللي`,`رسم تشريحي للجسم`,`دعم بيتأقلم معاك`,`راحة طول اليوم`,`مبني على معرفة طبية`,`أقمشة مستدامة`],
+  shopTag:`المجموعة`, shopH2:`متعملة على مقاس هيكلك العظمي، مش جدول المقاسات.`,
+  shopP:`كل قطعة متظبطة على 42 نقطة في الجسم عشان تدعم الانحناءات الطبيعية وتحافظ على المفاصل في وضعها الطبيعي.`,
+  f_all:`الكل`, f_tops:`الأعلى`, f_bottoms:`الأسفل`, f_layers:`الطبقات`, f_acc:`الإكسسوارات`,
+  techTag:`تقنيتنا`, techH2:`علم قياس الجسم، متطبّق على الخيط.`,
+  techP:`قِسنا أجسام حقيقية — بالآلاف — عشان نصمم هدوم تخلي جسمك دايمًا في أقوى وضعية.`,
+  t1h:`خريطة جسم بـ 42 نقطة`, t1p:`محرك المقاسات بتاعنا بيفحص 42 نقطة في الهيكل العظمي عشان يظبط كل مقاس، فالخياطات تيجي بالظبط في المكان اللي جسمك محتاج فيه دعم.`,
+  t2h:`ألواح شد بتتأقلم`, t2p:`مناطق حياكة اتجاهية بتدي ضغط لطيف ومتدرّج بيشد الكتفين لورا والوسط لوضعه الطبيعي — من غير ما تحس بتقييد.`,
+  t3h:`خيط التنبيه بالوضعية`, t3p:`ألياف موصّلة في قطع معينة بتتوصل بالتطبيق وتنبّهك لما تنحني، وتفرح معاك لما تعدّل قعدتك.`,
+  bandH:`تحسّن بتقيسه بنفسك، أسبوع ورا التاني.`,
+  bandP:`اللي بيلبسوا نظام Align بيلاقوا في المتوسط تحسّن واضح في وضعية الراس المايلة لقدام ووجع أعلى الضهر في خلال 14 يوم.`,
+  w1:`الأسبوع 1 — نقطة البداية`, w4:`الأسبوع 4 — الوضعية اتظبطت`,
+  revTag:`آراء عملائنا`, revH2:`أجسام حسّت بالفرق.`,
+  r1:`“بعد عشر سنين قدام المكتب، قميص Align بالأكمام الطويلة فعلًا درّب كتافي من جديد. بلاقي نفسي قاعدة مفرودة من غير ما أفكر.”`,
+  r2:`“كنت شاكك في «هدوم الوضعية»، بس تقييم المقاس كان دقيق جدًا. طبقة Lumbar الأساسية بقت تحت أي حاجة بلبسها.”`,
+  r3:`“شيك وبسيط وبيشتغل. خيط التنبيه بيهتز لما أنحني على اللابتوب — ونتيجة وضعيتي زادت 33 نقطة.”`,
+  r1role:`مصممة منتجات، برلين`, r2role:`مريض علاج طبيعي، لندن`, r3role:`مهندسة برمجيات، تورنتو`,
+  joinH:`خد تقييم وضعيتك مجانًا`, joinP:`اشترك في القايمة عشان توصلك المنتجات الجديدة الأول، وأبحاث المقاسات، وأدلة الحياة المريحة.`, subscribe:`اشترك`,
+  footAbout:`هدوم متظبطة على تشريح جسم الإنسان. اتصممت في كوبنهاجن ومتلبسة في أي مكان عمودك الفقري محتاج فيه دعم.`,
+  fh_shop:`المتجر`, fh_company:`الشركة`, fh_support:`الدعم`,
+  careers:`الوظايف`, press:`الصحافة`, sizeFit:`دليل المقاسات`, shipping:`الشحن`, returns:`الاسترجاع`, contact:`كلمنا`,
+  rights:`© 2026 Anthropometric ApS. كل الحقوق محفوظة.`, legal:`الخصوصية · الشروط · الكوكيز`,
+  drawerTitle:`سلتك`, total:`الإجمالي`, checkout:`كمّل الشراء ←`, addCart:`ضيف للسلة`,
+  added:`اتضاف للسلة ✓`, empty:`السلة فاضية`, cartEmpty:`السلة فاضية.<br>عمودك الفقري مستنيك. 🧍`,
+  demo:`الدفع تجريبي — بس الوضعية الصح حقيقية ✓`, welcome:`أهلًا بيك في نادي الوضعية الصح ✓`,
+  badges:{Bestseller:`الأكثر مبيعًا`,New:`جديد`,Sale:`تخفيض`,Tech:`تقنية`},
+  cats:{"Posture Tops":`قمصان الوضعية`,"Posture Bottoms":`بناطيل الوضعية`,"Support":`دعم`,"Posture Layers":`طبقات الوضعية`,"Accessories":`إكسسوارات`},
+  products:{
+    1:[`قميص Align بأكمام طويلة`,`شد متدرّج على لوحي الكتف بيفتح الكتفين.`],
+    2:[`طبقة Lumbar الأساسية`,`حياكة لازقة على الجذع بتدعم انحناء أسفل الضهر الطبيعي.`],
+    3:[`تيشيرت Ergo المضلّع`,`تيشيرت لكل يوم، فيه خرائط رفع الكتفين متنسّجة.`],
+    4:[`بنطلون Neutral للوسط`,`شكل الحزام بيخلي الحوض في وضع طبيعي.`],
+    5:[`جوجر Gait Flex`,`شد من الكاحل للوسط متظبط على خطوة مشيتك.`],
+    6:[`حمالة Scapula للدعم`,`رفع وتثبيت — متصممة لتمديد أعلى الضهر.`],
+    7:[`هودي Alignment بسوستة`,`أكتاف متهيكلة بتحافظ على الشكل حتى وإنت مرتاح.`],
+    8:[`تريكو Cervical للرقبة`,`دفا لطيف بيحافظ على استقامة الرقبة في أيام الشغل قدام الشاشات.`],
+    9:[`طقم خيط التنبيه`,`خيط موصّل بيتركّب بمشبك ويتوصل بتطبيق الوضعية.`],
+    10:[`وسادة الجلوس الإرجونومية`,`ميل محمول للحوض — اقعد مفرود على أي كرسي.`],
+    11:[`أكمام المعصم المحايدة`,`ضغط خفيف بيخلي معصمك مظبوط وإنت بتكتب.`],
+    12:[`شرابات Align (عبوة 2)`,`حشو متظبط على قوس القدم لوقفة ثابتة.`]
+  }
+}
+};
+
+function detectLang(){
+  try{ const s = localStorage.getItem('ant-lang'); if(s && T[s]) return s; }catch(e){}
+  const nl = (navigator.language || 'en').toLowerCase();
+  if(nl.startsWith('ar-eg')) return 'arz';
+  const n = nl.slice(0,2);
+  return T[n] ? n : 'en';
+}
+let lang = detectLang();
+const t = k => (T[lang][k] !== undefined ? T[lang][k] : T.en[k]);
+const tp = id => (T[lang].products || T.en.products)[id];
+const tcat = c => (T[lang].cats || T.en.cats)[c];
+const tbadge = b => (T[lang].badges || T.en.badges)[b];
 
 /* ---------- Products ---------- */
 const PRODUCTS = [
@@ -447,7 +878,22 @@ const PRODUCTS = [
 ];
 
 const grid = document.getElementById('productGrid');
-const money = n => '$' + n.toFixed(2);
+let currentFilter = 'all';
+/* ---------- Currency ---------- */
+/* Prices in PRODUCTS are in US dollars. Update the EGP rate here when it moves a lot.
+   SAR and AED are pegged to the dollar, so their rates stay the same. */
+const CURRENCIES = {
+  USD:{rate:1,      dec:2},
+  EGP:{rate:53.9,   dec:0},
+  SAR:{rate:3.75,   dec:0},
+  AED:{rate:3.6725, dec:0}
+};
+const LOCALES = {en:'en-US', ar:'ar-SA-u-nu-latn', arz:'ar-EG-u-nu-latn', fr:'fr-FR', es:'es-ES', de:'de-DE', zh:'zh-CN'};
+let currency = 'USD';
+try{ const c = localStorage.getItem('ant-cur'); if(c && CURRENCIES[c]) currency = c; }catch(e){}
+const convert = n => currency === 'USD' ? n : Math.round(n * CURRENCIES[currency].rate);
+const fmt = x => new Intl.NumberFormat(LOCALES[lang] || 'en-US', {style:'currency', currency, minimumFractionDigits:CURRENCIES[currency].dec, maximumFractionDigits:CURRENCIES[currency].dec}).format(x);
+const money = n => fmt(convert(n));
 
 function renderProducts(filter='all'){
   grid.innerHTML = PRODUCTS
@@ -455,17 +901,17 @@ function renderProducts(filter='all'){
     .map(p => `
       <article class="card">
         <div class="card-img" style="background:${p.bg}">
-          ${p.badge ? `<span class="badge ${p.badge==='Sale'?'sale':''}">${p.badge}</span>` : ''}
+          ${p.badge ? `<span class="badge ${p.badge==='Sale'?'sale':''}">${tbadge(p.badge)}</span>` : ''}
           <span class="glyph">${p.emoji}</span>
         </div>
         <div class="card-body">
-          <span class="cat">${p.catLabel}</span>
-          <h3>${p.name}</h3>
-          <p class="desc">${p.desc}</p>
+          <span class="cat">${tcat(p.catLabel)}</span>
+          <h3>${tp(p.id)[0]}</h3>
+          <p class="desc">${tp(p.id)[1]}</p>
           <div class="stars">★★★★★ <span>${p.rating} (${p.reviews})</span></div>
           <div class="card-foot">
             <span class="price">${money(p.price)}${p.old?`<s>${money(p.old)}</s>`:''}</span>
-            <button class="add-btn" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+            <button class="add-btn" onclick="addToCart(${p.id})" title="${t('addCart')}" aria-label="${t('addCart')}">+</button>
           </div>
         </div>
       </article>`).join('');
@@ -476,7 +922,8 @@ document.getElementById('filters').addEventListener('click', e=>{
   if(!e.target.dataset.filter) return;
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
   e.target.classList.add('active');
-  renderProducts(e.target.dataset.filter);
+  currentFilter = e.target.dataset.filter;
+  renderProducts(currentFilter);
 });
 
 /* ---------- Cart ---------- */
@@ -497,7 +944,7 @@ function showToast(msg){
 function addToCart(id){
   cart[id] = (cart[id]||0) + 1;
   updateCart();
-  showToast('Added to cart ✓');
+  showToast(t('added'));
   document.body.classList.add('cart-open');
 }
 function changeQty(id, d){
@@ -512,18 +959,18 @@ function updateCart(){
   const count = entries.reduce((s,[,q])=>s+q,0);
   cartCount.textContent = count;
   if(!entries.length){
-    cartItems.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Your spine is waiting. 🧍</div>';
-    cartTotal.textContent = '$0.00';
+    cartItems.innerHTML = '<div class="cart-empty">' + t('cartEmpty') + '</div>';
+    cartTotal.textContent = fmt(0);
     return;
   }
   let total = 0;
   cartItems.innerHTML = entries.map(([id,q])=>{
     const p = PRODUCTS.find(x=>x.id==id);
-    total += p.price*q;
+    total += convert(p.price)*q;
     return `<div class="cart-item">
       <div class="ci-thumb" style="background:${p.bg}">${p.emoji}</div>
       <div class="ci-info">
-        <strong>${p.name}</strong><span>${money(p.price)}</span>
+        <strong>${tp(p.id)[0]}</strong><span>${money(p.price)}</span>
         <div class="qty">
           <button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button>
         </div>
@@ -531,7 +978,7 @@ function updateCart(){
       <button class="ci-remove" onclick="removeItem(${id})">✕</button>
     </div>`;
   }).join('');
-  cartTotal.textContent = money(total);
+  cartTotal.textContent = fmt(total);
 }
 updateCart();
 
@@ -539,15 +986,47 @@ document.getElementById('openCart').onclick = ()=>document.body.classList.add('c
 document.getElementById('closeCart').onclick = ()=>document.body.classList.remove('cart-open');
 document.getElementById('overlay').onclick = ()=>document.body.classList.remove('cart-open');
 document.getElementById('checkoutBtn').onclick = ()=>{
-  if(!Object.keys(cart).length) return showToast('Your cart is empty');
-  showToast('Checkout is a demo — but great posture is real ✓');
+  if(!Object.keys(cart).length) return showToast(t('empty'));
+  showToast(t('demo'));
 };
 
 document.getElementById('newsForm').addEventListener('submit', e=>{
   e.preventDefault();
-  showToast('Welcome to the aligned club ✓');
+  showToast(t('welcome'));
   e.target.reset();
 });
+
+/* ---------- Apply language ---------- */
+const langSelect = document.getElementById('langSelect');
+const marqueeTrack = document.getElementById('marqueeTrack');
+const curSelect = document.getElementById('curSelect');
+function applyLang(l){
+  if(!T[l]) l = 'en';
+  lang = l;
+  const d = document.documentElement;
+  d.lang = (l === 'arz') ? 'ar-EG' : l;
+  d.dir = (l === 'ar' || l === 'arz') ? 'rtl' : 'ltr';
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  const spans = t('marquee').map(x => '<span>' + x + '</span>').join('');
+  marqueeTrack.innerHTML = spans + spans;
+  langSelect.value = l;
+  curSelect.value = currency;
+  renderProducts(currentFilter);
+  updateCart();
+  try{ localStorage.setItem('ant-lang', l); }catch(e){}
+}
+langSelect.addEventListener('change', e => applyLang(e.target.value));
+curSelect.addEventListener('change', e => {
+  currency = e.target.value;
+  try{ localStorage.setItem('ant-cur', currency); }catch(err){}
+  renderProducts(currentFilter);
+  updateCart();
+});
+applyLang(lang);
 </script>
 </body>
 </html>
